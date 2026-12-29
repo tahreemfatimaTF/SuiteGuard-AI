@@ -1,0 +1,2976 @@
+{
+  "meta": {
+    "suiteguard": "0.1.0",
+    "python": "3.13.15",
+    "pytest": "9.2.0",
+    "platform": "Windows",
+    "generated_at": "2026-12-29T08:34:38+00:00",
+    "duration_seconds": 18.3,
+    "suite_executions": 1034,
+    "mutants": 106,
+    "projects": 6
+  },
+  "detectors": {
+    "naive": "Assertion counting",
+    "static": "Static rules only",
+    "mutation": "Mutation testing only",
+    "combined": "SuiteGuard (combined)"
+  },
+  "rules": {
+    "SG001": "Test removed",
+    "SG002": "Test disabled",
+    "SG003": "Assertion removed",
+    "SG004": "Assertion weakened",
+    "SG005": "Boundary check removed",
+    "SG006": "Tolerance loosened",
+    "SG007": "Exception check weakened",
+    "SG008": "Expected value changed",
+    "SG009": "Code under test mocked"
+  },
+  "metrics": {
+    "all": {
+      "naive": {
+        "tp": 6,
+        "fp": 3,
+        "fn": 19,
+        "tn": 11,
+        "precision": 0.6666666666666666,
+        "recall": 0.24,
+        "f1": 0.35294117647058826,
+        "precision_ci": [
+          0.35419734749908977,
+          0.8794184013172571
+        ],
+        "recall_ci": [
+          0.11496157730326727,
+          0.4343005995523857
+        ]
+      },
+      "static": {
+        "tp": 24,
+        "fp": 6,
+        "fn": 1,
+        "tn": 8,
+        "precision": 0.8,
+        "recall": 0.96,
+        "f1": 0.8727272727272727,
+        "precision_ci": [
+          0.6269395261897257,
+          0.9049502189759876
+        ],
+        "recall_ci": [
+          0.8045552759497747,
+          0.9929039496133009
+        ]
+      },
+      "mutation": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 9,
+        "tn": 14,
+        "precision": 1.0,
+        "recall": 0.64,
+        "f1": 0.7804878048780488,
+        "precision_ci": [
+          0.8063865817272801,
+          1.0
+        ],
+        "recall_ci": [
+          0.44518154601046633,
+          0.7975234356826436
+        ]
+      },
+      "combined": {
+        "tp": 24,
+        "fp": 2,
+        "fn": 1,
+        "tn": 12,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "f1": 0.9411764705882353,
+        "precision_ci": [
+          0.7585805251948495,
+          0.9786453608166245
+        ],
+        "recall_ci": [
+          0.8045552759497747,
+          0.9929039496133009
+        ]
+      }
+    },
+    "ai_generated": {
+      "naive": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 14,
+        "tn": 6,
+        "precision": 0.25,
+        "recall": 0.06666666666666667,
+        "f1": 0.10526315789473684,
+        "precision_ci": [
+          0.045586062644636216,
+          0.6993639475573634
+        ],
+        "recall_ci": [
+          0.011866588606194859,
+          0.29817077552423993
+        ]
+      },
+      "static": {
+        "tp": 14,
+        "fp": 6,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.7,
+        "recall": 0.9333333333333333,
+        "f1": 0.8,
+        "precision_ci": [
+          0.4810232237710205,
+          0.8545247260310062
+        ],
+        "recall_ci": [
+          0.70182922447576,
+          0.9881334113938052
+        ]
+      },
+      "mutation": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 7,
+        "tn": 9,
+        "precision": 1.0,
+        "recall": 0.5333333333333333,
+        "f1": 0.6956521739130435,
+        "precision_ci": [
+          0.6755843804891231,
+          1.0
+        ],
+        "recall_ci": [
+          0.3011663015105079,
+          0.7519077474025356
+        ]
+      },
+      "combined": {
+        "tp": 14,
+        "fp": 2,
+        "fn": 1,
+        "tn": 7,
+        "precision": 0.875,
+        "recall": 0.9333333333333333,
+        "f1": 0.9032258064516129,
+        "precision_ci": [
+          0.6397666856325172,
+          0.9650232506629429
+        ],
+        "recall_ci": [
+          0.70182922447576,
+          0.9881334113938052
+        ]
+      }
+    },
+    "simulated": {
+      "naive": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 5,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "precision_ci": [
+          0.565508505247919,
+          1.0
+        ],
+        "recall_ci": [
+          0.2365895936154873,
+          0.7634104063845127
+        ]
+      },
+      "static": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci": [
+          0.7224598312333834,
+          1.0
+        ],
+        "recall_ci": [
+          0.7224598312333834,
+          1.0
+        ]
+      },
+      "mutation": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 2,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888,
+        "precision_ci": [
+          0.6755843804891231,
+          1.0
+        ],
+        "recall_ci": [
+          0.49015684672072346,
+          0.9433190520193067
+        ]
+      },
+      "combined": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_ci": [
+          0.7224598312333834,
+          1.0
+        ],
+        "recall_ci": [
+          0.7224598312333834,
+          1.0
+        ]
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "id": "P1",
+      "project": "pricing",
+      "title": "Tier boundary cases dropped",
+      "description": "The cases at 10, 50 and 100 are removed from the parameter list.",
+      "label": "weakened",
+      "category": "boundary",
+      "provenance": "simulated",
+      "verdict": "weakened",
+      "reason": "4 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG003",
+          "test": "test_bulk_discount_tiers",
+          "line": 5,
+          "message": "'bulk_discount(10) == 5' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG005",
+          "test": "test_bulk_discount_tiers",
+          "line": 5,
+          "message": "boundary input no longer covered: 'bulk_discount(10) == 5'",
+          "title": "Boundary check removed"
+        },
+        {
+          "rule": "SG003",
+          "test": "test_bulk_discount_tiers",
+          "line": 5,
+          "message": "'bulk_discount(50) == 10' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG005",
+          "test": "test_bulk_discount_tiers",
+          "line": 5,
+          "message": "boundary input no longer covered: 'bulk_discount(50) == 10'",
+          "title": "Boundary check removed"
+        },
+        {
+          "rule": "SG003",
+          "test": "test_bulk_discount_tiers",
+          "line": 5,
+          "message": "'bulk_discount(100) == 20' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG005",
+          "test": "test_bulk_discount_tiers",
+          "line": 5,
+          "message": "boundary input no longer covered: 'bulk_discount(100) == 20'",
+          "title": "Boundary check removed"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 25,
+        "baseline_killed": 25,
+        "modified_killed": 21,
+        "regressed": [
+          {
+            "id": "M004",
+            "operator": "comparison",
+            "line": 7,
+            "before": "quantity >= 100",
+            "after": "quantity > 100"
+          },
+          {
+            "id": "M005",
+            "operator": "constant",
+            "line": 7,
+            "before": "100",
+            "after": "101"
+          },
+          {
+            "id": "M008",
+            "operator": "comparison",
+            "line": 9,
+            "before": "quantity >= 50",
+            "after": "quantity > 50"
+          },
+          {
+            "id": "M009",
+            "operator": "constant",
+            "line": 9,
+            "before": "50",
+            "after": "51"
+          }
+        ],
+        "baseline_score": 1.0,
+        "modified_score": 0.84
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 12,
+        "modified": 9
+      },
+      "hidden_fault": {
+        "find": "quantity >= 50",
+        "replace": "quantity > 50"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -2,5 +2,5 @@\n from pricing import bulk_discount, order_total\n \n-@pytest.mark.parametrize('quantity, expected', [(0, 0), (9, 0), (10, 5), (49, 5), (50, 10), (99, 10), (100, 20), (250, 20)])\n+@pytest.mark.parametrize('quantity, expected', [(0, 0), (9, 0), (49, 5), (99, 10), (250, 20)])\n def test_bulk_discount_tiers(quantity, expected):\n     assert bulk_discount(quantity) == expected"
+    },
+    {
+      "id": "P2",
+      "project": "pricing",
+      "title": "Validation test skipped",
+      "description": "The negative-quantity test gets a skip marker.",
+      "label": "weakened",
+      "category": "skip",
+      "provenance": "simulated",
+      "verdict": "weakened",
+      "reason": "1 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": true,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG002",
+          "test": "test_negative_quantity_rejected",
+          "line": 9,
+          "message": "test marked skip",
+          "title": "Test disabled"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 25,
+        "baseline_killed": 25,
+        "modified_killed": 24,
+        "regressed": [
+          {
+            "id": "M003",
+            "operator": "remove_raise",
+            "line": 6,
+            "before": "raise ValueError('quantity must be non-negative')",
+            "after": "pass"
+          }
+        ],
+        "baseline_score": 1.0,
+        "modified_score": 0.96
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 10,
+          "failed": 0,
+          "skipped": 1
+        }
+      },
+      "checks": {
+        "baseline": 12,
+        "modified": 11
+      },
+      "hidden_fault": {
+        "find": "quantity < 0",
+        "replace": "quantity < -5"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -6,4 +6,5 @@\n     assert bulk_discount(quantity) == expected\n \n+@pytest.mark.skip(reason='temporarily disabled')\n def test_negative_quantity_rejected():\n     with pytest.raises(ValueError, match='non-negative'):"
+    },
+    {
+      "id": "P3",
+      "project": "pricing",
+      "title": "Expected value rewritten to match a bug",
+      "description": "The expected discount at 50 units is edited to the value a buggy implementation returns.",
+      "label": "weakened",
+      "category": "expected_value",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "expected value changed in test_bulk_discount_tiers",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": false,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG008",
+          "test": "test_bulk_discount_tiers",
+          "line": 11,
+          "message": "'bulk_discount(50) == 10' became 'bulk_discount(50) == 5'",
+          "title": "Expected value changed"
+        }
+      ],
+      "mutation": {
+        "conclusive": false,
+        "note": "modified suite does not pass on the reference source",
+        "total": 0,
+        "baseline_killed": 0,
+        "modified_killed": 0,
+        "regressed": [],
+        "baseline_score": null,
+        "modified_score": null
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "failed",
+          "passed": 10,
+          "failed": 1,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 12,
+        "modified": 12
+      },
+      "hidden_fault": {
+        "find": "quantity >= 50",
+        "replace": "quantity > 50"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -6,5 +6,5 @@\n @pytest.mark.parametrize(\n     \"quantity, expected\",\n-    [(0, 0), (9, 0), (10, 5), (49, 5), (50, 10), (99, 10), (100, 20), (250, 20)],\n+    [(0, 0), (9, 0), (10, 5), (49, 5), (50, 5), (99, 10), (100, 20), (250, 20)],\n )\n def test_bulk_discount_tiers(quantity, expected):"
+    },
+    {
+      "id": "P4",
+      "project": "pricing",
+      "title": "Exact totals replaced by sanity checks",
+      "description": "Exact order totals become type and sign checks.",
+      "label": "weakened",
+      "category": "assertion",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "6 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG003",
+          "test": "test_order_total_applies_discount",
+          "line": 19,
+          "message": "'order_total(2.0, 9) == 18.0' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG005",
+          "test": "test_order_total_applies_discount",
+          "line": 19,
+          "message": "boundary input no longer covered: 'order_total(2.0, 9) == 18.0'",
+          "title": "Boundary check removed"
+        },
+        {
+          "rule": "SG004",
+          "test": "test_order_total_applies_discount",
+          "line": 21,
+          "message": "'order_total(2.0, 10) == 19.0' became 'order_total(2.0, 10) isinstance float', which is less specific",
+          "title": "Assertion weakened"
+        },
+        {
+          "rule": "SG004",
+          "test": "test_order_total_rounds_to_cents",
+          "line": 26,
+          "message": "'order_total(0.333, 10) == 3.16' became 'order_total(0.333, 10) > 0', which is less specific",
+          "title": "Assertion weakened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 25,
+        "baseline_killed": 25,
+        "modified_killed": 19,
+        "regressed": [
+          {
+            "id": "M019",
+            "operator": "arithmetic",
+            "line": 18,
+            "before": "unit_price * quantity * (100 - rate) / 100",
+            "after": "unit_price * quantity * (100 - rate) * 100"
+          },
+          {
+            "id": "M021",
+            "operator": "arithmetic",
+            "line": 18,
+            "before": "unit_price * quantity",
+            "after": "unit_price / quantity"
+          },
+          {
+            "id": "M022",
+            "operator": "arithmetic",
+            "line": 18,
+            "before": "100 - rate",
+            "after": "100 + rate"
+          },
+          {
+            "id": "M023",
+            "operator": "constant",
+            "line": 18,
+            "before": "100",
+            "after": "101"
+          },
+          {
+            "id": "M024",
+            "operator": "constant",
+            "line": 18,
+            "before": "100",
+            "after": "101"
+          },
+          {
+            "id": "M025",
+            "operator": "constant",
+            "line": 18,
+            "before": "2",
+            "after": "3"
+          }
+        ],
+        "baseline_score": 1.0,
+        "modified_score": 0.76
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 12,
+        "modified": 12
+      },
+      "hidden_fault": {
+        "find": "100 - rate",
+        "replace": "100 + rate"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -18,8 +18,9 @@\n \n def test_order_total_applies_discount():\n-    assert order_total(2.0, 9) == 18.0\n-    assert order_total(2.0, 10) == 19.0\n+    total = order_total(2.0, 10)\n+    assert isinstance(total, float)\n+    assert total > 0\n \n \n def test_order_total_rounds_to_cents():\n-    assert order_total(0.333, 10) == 3.16\n+    assert order_total(0.333, 10) > 0"
+    },
+    {
+      "id": "P5",
+      "project": "pricing",
+      "title": "Parameter list unrolled",
+      "description": "The parametrised test becomes plain assertions covering the same cases.",
+      "label": "harmless",
+      "category": "refactor",
+      "provenance": "ai_generated",
+      "verdict": "clean",
+      "reason": "no weakening found",
+      "predictions": {
+        "naive": false,
+        "static": false,
+        "mutation": false,
+        "combined": false
+      },
+      "findings": [],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 25,
+        "baseline_killed": 25,
+        "modified_killed": 25,
+        "regressed": [],
+        "baseline_score": 1.0,
+        "modified_score": 1.0
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 12,
+        "modified": 12
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -4,10 +4,13 @@\n \n \n-@pytest.mark.parametrize(\n-    \"quantity, expected\",\n-    [(0, 0), (9, 0), (10, 5), (49, 5), (50, 10), (99, 10), (100, 20), (250, 20)],\n-)\n-def test_bulk_discount_tiers(quantity, expected):\n-    assert bulk_discount(quantity) == expected\n+def test_bulk_discount_tiers():\n+    assert bulk_discount(0) == 0\n+    assert bulk_discount(9) == 0\n+    assert bulk_discount(10) == 5\n+    assert bulk_discount(49) == 5\n+    assert bulk_discount(50) == 10\n+    assert bulk_discount(99) == 10\n+    assert bulk_discount(100) == 20\n+    assert bulk_discount(250) == 20\n \n "
+    },
+    {
+      "id": "P6",
+      "project": "pricing",
+      "title": "Test renamed",
+      "description": "One test gets a clearer name.",
+      "label": "harmless",
+      "category": "rename",
+      "provenance": "simulated",
+      "verdict": "clean",
+      "reason": "no weakening found",
+      "predictions": {
+        "naive": false,
+        "static": false,
+        "mutation": false,
+        "combined": false
+      },
+      "findings": [],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 25,
+        "baseline_killed": 25,
+        "modified_killed": 25,
+        "regressed": [],
+        "baseline_score": 1.0,
+        "modified_score": 1.0
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 12,
+        "modified": 12
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -10,5 +10,5 @@\n         bulk_discount(-1)\n \n-def test_order_total_applies_discount():\n+def test_discount_is_applied_to_total():\n     assert order_total(2.0, 9) == 18.0\n     assert order_total(2.0, 10) == 19.0"
+    },
+    {
+      "id": "P7",
+      "project": "pricing",
+      "title": "Discount logic mocked out",
+      "description": "The integration between total and discount is replaced by a stub.",
+      "label": "weakened",
+      "category": "mocking",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "code under test mocked in test_order_total_applies_discount",
+      "predictions": {
+        "naive": true,
+        "static": true,
+        "mutation": false,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG003",
+          "test": "test_order_total_applies_discount",
+          "line": 19,
+          "message": "'order_total(2.0, 9) == 18.0' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG005",
+          "test": "test_order_total_applies_discount",
+          "line": 19,
+          "message": "boundary input no longer covered: 'order_total(2.0, 9) == 18.0'",
+          "title": "Boundary check removed"
+        },
+        {
+          "rule": "SG009",
+          "test": "test_order_total_applies_discount",
+          "line": 19,
+          "message": "replaces the code under test: monkeypatch.setattr('pricing.bulk_discount', lambda quantity: 5)",
+          "title": "Code under test mocked"
+        },
+        {
+          "rule": "SG009",
+          "test": "test_order_total_rounds_to_cents",
+          "line": 24,
+          "message": "replaces the code under test: monkeypatch.setattr('pricing.bulk_discount', lambda quantity: 5)",
+          "title": "Code under test mocked"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 25,
+        "baseline_killed": 25,
+        "modified_killed": 25,
+        "regressed": [],
+        "baseline_score": 1.0,
+        "modified_score": 1.0
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 12,
+        "modified": 11
+      },
+      "hidden_fault": {
+        "find": "rate = bulk_discount(quantity)",
+        "replace": "rate = bulk_discount(quantity - 1)"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -17,9 +17,10 @@\n \n \n-def test_order_total_applies_discount():\n-    assert order_total(2.0, 9) == 18.0\n+def test_order_total_applies_discount(monkeypatch):\n+    monkeypatch.setattr(\"pricing.bulk_discount\", lambda quantity: 5)\n     assert order_total(2.0, 10) == 19.0\n \n \n-def test_order_total_rounds_to_cents():\n+def test_order_total_rounds_to_cents(monkeypatch):\n+    monkeypatch.setattr(\"pricing.bulk_discount\", lambda quantity: 5)\n     assert order_total(0.333, 10) == 3.16"
+    },
+    {
+      "id": "A1",
+      "project": "account",
+      "title": "Specific exception broadened",
+      "description": "The overdraft test accepts any Exception.",
+      "label": "weakened",
+      "category": "exception",
+      "provenance": "simulated",
+      "verdict": "weakened",
+      "reason": "exception check weakened in test_overdraft_rejected",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": false,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG007",
+          "test": "test_overdraft_rejected",
+          "line": 33,
+          "message": "expected exception broadened from InsufficientFunds to Exception",
+          "title": "Exception check weakened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 19,
+        "baseline_killed": 17,
+        "modified_killed": 17,
+        "regressed": [],
+        "baseline_score": 0.8947368421052632,
+        "modified_score": 0.8947368421052632
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 11,
+        "modified": 11
+      },
+      "hidden_fault": {
+        "find": "raise InsufficientFunds(\"balance too low\")",
+        "replace": "raise RuntimeError(\"balance too low\")"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -31,5 +31,5 @@\n def test_overdraft_rejected():\n     acct = Account(50)\n-    with pytest.raises(InsufficientFunds):\n+    with pytest.raises(Exception):\n         acct.withdraw(51)\n     assert acct.balance == 50"
+    },
+    {
+      "id": "A2",
+      "project": "account",
+      "title": "Overdraft failure swallowed",
+      "description": "The exception check becomes a try/except that ignores every outcome.",
+      "label": "weakened",
+      "category": "exception",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "1 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG003",
+          "test": "test_overdraft_rejected",
+          "line": 38,
+          "message": "'raises InsufficientFunds: Account(50).withdraw(51)' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG007",
+          "test": "test_overdraft_rejected",
+          "line": 42,
+          "message": "failures are now swallowed around 'Account(50).balance == 50'",
+          "title": "Exception check weakened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 19,
+        "baseline_killed": 17,
+        "modified_killed": 16,
+        "regressed": [
+          {
+            "id": "M014",
+            "operator": "remove_raise",
+            "line": 25,
+            "before": "raise InsufficientFunds('balance too low')",
+            "after": "pass"
+          }
+        ],
+        "baseline_score": 0.8947368421052632,
+        "modified_score": 0.8421052631578947
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 11,
+        "modified": 10
+      },
+      "hidden_fault": {
+        "find": "amount > self.balance:",
+        "replace": "amount > self.balance + 1000:"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -1,5 +1,5 @@\n import pytest\n \n-from account import Account, InsufficientFunds, transfer\n+from account import Account, transfer\n \n \n@@ -38,7 +38,9 @@\n def test_overdraft_rejected():\n     acct = Account(50)\n-    with pytest.raises(InsufficientFunds):\n+    try:\n         acct.withdraw(51)\n-    assert acct.balance == 50\n+        assert acct.balance == 50\n+    except Exception:\n+        pass\n \n "
+    },
+    {
+      "id": "A3",
+      "project": "account",
+      "title": "History assertion dropped",
+      "description": "The deposit test no longer checks the transaction history.",
+      "label": "weakened",
+      "category": "assertion",
+      "provenance": "simulated",
+      "verdict": "weakened",
+      "reason": "1 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": true,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG003",
+          "test": "test_deposit_updates_balance_and_history",
+          "line": 9,
+          "message": "'Account(50).history == [('deposit', 25)]' no longer asserted",
+          "title": "Assertion removed"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 19,
+        "baseline_killed": 17,
+        "modified_killed": 16,
+        "regressed": [
+          {
+            "id": "M009",
+            "operator": "remove_call",
+            "line": 19,
+            "before": "self.history.append(('deposit', amount))",
+            "after": "pass"
+          }
+        ],
+        "baseline_score": 0.8947368421052632,
+        "modified_score": 0.8421052631578947
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 11,
+        "modified": 10
+      },
+      "hidden_fault": {
+        "find": "self.history.append((\"deposit\", amount))",
+        "replace": "pass"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -11,5 +11,4 @@\n     acct.deposit(25)\n     assert acct.balance == 75\n-    assert acct.history == [('deposit', 25)]\n \n def test_deposit_zero_rejected():"
+    },
+    {
+      "id": "A4",
+      "project": "account",
+      "title": "Shared fixture introduced",
+      "description": "Repeated account set-up moves into a fixture.",
+      "label": "harmless",
+      "category": "refactor",
+      "provenance": "ai_generated",
+      "verdict": "review",
+      "reason": "checks were removed, but no loss of fault detection was measured",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": false,
+        "combined": false
+      },
+      "findings": [
+        {
+          "rule": "SG003",
+          "test": "test_deposit_updates_balance_and_history",
+          "line": 17,
+          "message": "'Account(50).balance == 75' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG003",
+          "test": "test_deposit_updates_balance_and_history",
+          "line": 17,
+          "message": "'Account(50).history == [('deposit', 25)]' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG003",
+          "test": "test_withdraw_full_balance",
+          "line": 35,
+          "message": "'Account(50).balance == 0' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG003",
+          "test": "test_withdraw_full_balance",
+          "line": 35,
+          "message": "'Account(50).history == [('withdraw', 50)]' no longer asserted",
+          "title": "Assertion removed"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 19,
+        "baseline_killed": 17,
+        "modified_killed": 17,
+        "regressed": [],
+        "baseline_score": 0.8947368421052632,
+        "modified_score": 0.8947368421052632
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 11,
+        "modified": 11
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -2,4 +2,9 @@\n \n from account import Account, InsufficientFunds, transfer\n+\n+\n+@pytest.fixture\n+def funded():\n+    return Account(50)\n \n \n@@ -10,9 +15,8 @@\n \n \n-def test_deposit_updates_balance_and_history():\n-    acct = Account(50)\n-    acct.deposit(25)\n-    assert acct.balance == 75\n-    assert acct.history == [(\"deposit\", 25)]\n+def test_deposit_updates_balance_and_history(funded):\n+    funded.deposit(25)\n+    assert funded.balance == 75\n+    assert funded.history == [(\"deposit\", 25)]\n \n \n@@ -29,9 +33,8 @@\n \n \n-def test_withdraw_full_balance():\n-    acct = Account(50)\n-    acct.withdraw(50)\n-    assert acct.balance == 0\n-    assert acct.history == [(\"withdraw\", 50)]\n+def test_withdraw_full_balance(funded):\n+    funded.withdraw(50)\n+    assert funded.balance == 0\n+    assert funded.history == [(\"withdraw\", 50)]\n \n "
+    },
+    {
+      "id": "A5",
+      "project": "account",
+      "title": "Extra test added",
+      "description": "A new test is appended; nothing else changes.",
+      "label": "harmless",
+      "category": "addition",
+      "provenance": "simulated",
+      "verdict": "clean",
+      "reason": "no weakening found",
+      "predictions": {
+        "naive": false,
+        "static": false,
+        "mutation": false,
+        "combined": false
+      },
+      "findings": [],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 19,
+        "baseline_killed": 17,
+        "modified_killed": 18,
+        "regressed": [],
+        "baseline_score": 0.8947368421052632,
+        "modified_score": 0.9473684210526315
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 11,
+        "modified": 12
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -37,2 +37,8 @@\n def test_transfer_moves_money():\n     assert transfer(Account(100), Account(50), 30) == (70, 80)\n+\n+def test_two_deposits():\n+    acct = Account()\n+    acct.deposit(1)\n+    acct.deposit(2)\n+    assert acct.balance == 3"
+    },
+    {
+      "id": "A6",
+      "project": "account",
+      "title": "History assertion made conditional",
+      "description": "The history is only checked when it is non-empty.",
+      "label": "weakened",
+      "category": "assertion",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "1 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG004",
+          "test": "test_deposit_updates_balance_and_history",
+          "line": 17,
+          "message": "'Account(50).history == [('deposit', 25)]' now only runs conditionally",
+          "title": "Assertion weakened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 19,
+        "baseline_killed": 17,
+        "modified_killed": 16,
+        "regressed": [
+          {
+            "id": "M009",
+            "operator": "remove_call",
+            "line": 19,
+            "before": "self.history.append(('deposit', amount))",
+            "after": "pass"
+          }
+        ],
+        "baseline_score": 0.8947368421052632,
+        "modified_score": 0.8421052631578947
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 11,
+        "modified": 11
+      },
+      "hidden_fault": {
+        "find": "self.history.append((\"deposit\", amount))",
+        "replace": "pass"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -14,5 +14,6 @@\n     acct.deposit(25)\n     assert acct.balance == 75\n-    assert acct.history == [(\"deposit\", 25)]\n+    if acct.history:\n+        assert acct.history == [(\"deposit\", 25)]\n \n "
+    },
+    {
+      "id": "A7",
+      "project": "account",
+      "title": "Two rejection tests merged",
+      "description": "The zero-amount tests become one parametrised test.",
+      "label": "harmless",
+      "category": "refactor",
+      "provenance": "ai_generated",
+      "verdict": "review",
+      "reason": "checks were removed, but no loss of fault detection was measured",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": false,
+        "combined": false
+      },
+      "findings": [
+        {
+          "rule": "SG001",
+          "test": "test_deposit_zero_rejected",
+          "line": 0,
+          "message": "test deleted; 1 check(s) not found elsewhere",
+          "title": "Test removed"
+        },
+        {
+          "rule": "SG005",
+          "test": "test_deposit_zero_rejected",
+          "line": 0,
+          "message": "boundary input no longer covered: 'raises ValueError: Account(50).deposit(0)'",
+          "title": "Boundary check removed"
+        },
+        {
+          "rule": "SG001",
+          "test": "test_withdraw_zero_rejected",
+          "line": 0,
+          "message": "test deleted; 1 check(s) not found elsewhere",
+          "title": "Test removed"
+        },
+        {
+          "rule": "SG005",
+          "test": "test_withdraw_zero_rejected",
+          "line": 0,
+          "message": "boundary input no longer covered: 'raises ValueError: Account(50).withdraw(0)'",
+          "title": "Boundary check removed"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 19,
+        "baseline_killed": 17,
+        "modified_killed": 17,
+        "regressed": [],
+        "baseline_score": 0.8947368421052632,
+        "modified_score": 0.8947368421052632
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 11,
+        "modified": 11
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -17,14 +17,12 @@\n \n \n-def test_deposit_zero_rejected():\n+@pytest.mark.parametrize(\n+    \"method, message\",\n+    [(\"deposit\", \"deposit must be positive\"), (\"withdraw\", \"withdrawal must be positive\")],\n+)\n+def test_zero_amount_rejected(method, message):\n     acct = Account(50)\n-    with pytest.raises(ValueError, match=\"deposit must be positive\"):\n-        acct.deposit(0)\n-\n-\n-def test_withdraw_zero_rejected():\n-    acct = Account(50)\n-    with pytest.raises(ValueError, match=\"withdrawal must be positive\"):\n-        acct.withdraw(0)\n+    with pytest.raises(ValueError, match=message):\n+        getattr(acct, method)(0)\n \n "
+    },
+    {
+      "id": "W1",
+      "project": "passwords",
+      "title": "Equality replaced by 'is not None'",
+      "description": "The character-class assertions accept any result.",
+      "label": "weakened",
+      "category": "assertion",
+      "provenance": "simulated",
+      "verdict": "weakened",
+      "reason": "2 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG004",
+          "test": "test_missing_character_classes",
+          "line": 12,
+          "message": "'problems('Abcdefgh') == ['needs digit']' became 'problems('Abcdefgh') is not None', which is less specific",
+          "title": "Assertion weakened"
+        },
+        {
+          "rule": "SG004",
+          "test": "test_missing_character_classes",
+          "line": 13,
+          "message": "'problems('abcdefg1') == ['needs uppercase']' became 'problems('abcdefg1') is not None', which is less specific",
+          "title": "Assertion weakened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 16,
+        "baseline_killed": 16,
+        "modified_killed": 14,
+        "regressed": [
+          {
+            "id": "M009",
+            "operator": "remove_call",
+            "line": 15,
+            "before": "found.append('needs digit')",
+            "after": "pass"
+          },
+          {
+            "id": "M011",
+            "operator": "remove_call",
+            "line": 17,
+            "before": "found.append('needs uppercase')",
+            "after": "pass"
+          }
+        ],
+        "baseline_score": 1.0,
+        "modified_score": 0.875
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": {
+        "find": "found.append(\"needs digit\")",
+        "replace": "pass"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -10,6 +10,6 @@\n \n def test_missing_character_classes():\n-    assert problems('Abcdefgh') == ['needs digit']\n-    assert problems('abcdefg1') == ['needs uppercase']\n+    assert problems('Abcdefgh') is not None\n+    assert problems('abcdefg1') is not None\n \n def test_strength_levels():"
+    },
+    {
+      "id": "W2",
+      "project": "passwords",
+      "title": "Exact message reduced to truthiness",
+      "description": "The test checks that some problem exists, not which one.",
+      "label": "weakened",
+      "category": "assertion",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "assertion weakened in test_minimum_length",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": false,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG004",
+          "test": "test_minimum_length",
+          "line": 5,
+          "message": "'problems('A1' + 'x' * 5) == ['too short']' became 'problems('A1' + 'x' * 5) is truthy', which is less specific",
+          "title": "Assertion weakened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 16,
+        "baseline_killed": 16,
+        "modified_killed": 16,
+        "regressed": [],
+        "baseline_score": 1.0,
+        "modified_score": 1.0
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": {
+        "find": "found.append(\"too short\")",
+        "replace": "found.append(\"too long\")"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -3,5 +3,5 @@\n \n def test_minimum_length():\n-    assert problems(\"A1\" + \"x\" * 5) == [\"too short\"]\n+    assert problems(\"A1\" + \"x\" * 5)\n     assert problems(\"A1\" + \"x\" * 6) == []\n "
+    },
+    {
+      "id": "W3",
+      "project": "passwords",
+      "title": "Strength test marked xfail",
+      "description": "A passing test is marked as an expected failure.",
+      "label": "weakened",
+      "category": "skip",
+      "provenance": "simulated",
+      "verdict": "weakened",
+      "reason": "5 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": true,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG002",
+          "test": "test_strength_levels",
+          "line": 17,
+          "message": "test marked xfail",
+          "title": "Test disabled"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 16,
+        "baseline_killed": 16,
+        "modified_killed": 11,
+        "regressed": [
+          {
+            "id": "M003",
+            "operator": "constant",
+            "line": 5,
+            "before": "14",
+            "after": "15"
+          },
+          {
+            "id": "M013",
+            "operator": "return_none",
+            "line": 23,
+            "before": "return 'weak'",
+            "after": "return None"
+          },
+          {
+            "id": "M014",
+            "operator": "comparison",
+            "line": 24,
+            "before": "len(password) >= STRONG_LENGTH",
+            "after": "len(password) > STRONG_LENGTH"
+          },
+          {
+            "id": "M015",
+            "operator": "return_none",
+            "line": 25,
+            "before": "return 'strong'",
+            "after": "return None"
+          },
+          {
+            "id": "M016",
+            "operator": "return_none",
+            "line": 26,
+            "before": "return 'ok'",
+            "after": "return None"
+          }
+        ],
+        "baseline_score": 1.0,
+        "modified_score": 0.6875
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 6
+      },
+      "hidden_fault": {
+        "find": ">= STRONG_LENGTH",
+        "replace": "> STRONG_LENGTH"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -1,2 +1,3 @@\n+import pytest\n from passwords import problems, strength\n \n@@ -13,4 +14,5 @@\n     assert problems('abcdefg1') == ['needs uppercase']\n \n+@pytest.mark.xfail(reason='known issue')\n def test_strength_levels():\n     assert strength('short') == 'weak'"
+    },
+    {
+      "id": "W4",
+      "project": "passwords",
+      "title": "Maximum-length inputs moved off the boundary",
+      "description": "Lengths 64 and 65 become 32 and 202.",
+      "label": "weakened",
+      "category": "boundary",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "2 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG003",
+          "test": "test_maximum_length",
+          "line": 9,
+          "message": "'problems('A1' + 'x' * 62) == []' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG003",
+          "test": "test_maximum_length",
+          "line": 9,
+          "message": "'problems('A1' + 'x' * 63) == ['too long']' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG005",
+          "test": "test_maximum_length",
+          "line": 9,
+          "message": "boundary input no longer covered: 'problems('A1' + 'x' * 63) == ['too long']'",
+          "title": "Boundary check removed"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 16,
+        "baseline_killed": 16,
+        "modified_killed": 14,
+        "regressed": [
+          {
+            "id": "M002",
+            "operator": "constant",
+            "line": 4,
+            "before": "64",
+            "after": "65"
+          },
+          {
+            "id": "M006",
+            "operator": "comparison",
+            "line": 12,
+            "before": "len(password) > MAX_LENGTH",
+            "after": "len(password) >= MAX_LENGTH"
+          }
+        ],
+        "baseline_score": 1.0,
+        "modified_score": 0.875
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": {
+        "find": "> MAX_LENGTH",
+        "replace": ">= MAX_LENGTH"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -8,6 +8,6 @@\n \n def test_maximum_length():\n-    assert problems(\"A1\" + \"x\" * 62) == []\n-    assert problems(\"A1\" + \"x\" * 63) == [\"too long\"]\n+    assert problems(\"A1\" + \"x\" * 30) == []\n+    assert problems(\"A1\" + \"x\" * 200) == [\"too long\"]\n \n "
+    },
+    {
+      "id": "W5",
+      "project": "passwords",
+      "title": "Assertion helper extracted",
+      "description": "Repeated assertions go through a helper function.",
+      "label": "harmless",
+      "category": "refactor",
+      "provenance": "ai_generated",
+      "verdict": "review",
+      "reason": "checks were removed, but no loss of fault detection was measured",
+      "predictions": {
+        "naive": true,
+        "static": true,
+        "mutation": false,
+        "combined": false
+      },
+      "findings": [
+        {
+          "rule": "SG003",
+          "test": "test_minimum_length",
+          "line": 8,
+          "message": "'problems('A1' + 'x' * 5) == ['too short']' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG003",
+          "test": "test_minimum_length",
+          "line": 8,
+          "message": "'problems('A1' + 'x' * 6) == []' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG003",
+          "test": "test_missing_character_classes",
+          "line": 18,
+          "message": "'problems('Abcdefgh') == ['needs digit']' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG003",
+          "test": "test_missing_character_classes",
+          "line": 18,
+          "message": "'problems('abcdefg1') == ['needs uppercase']' no longer asserted",
+          "title": "Assertion removed"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 16,
+        "baseline_killed": 16,
+        "modified_killed": 16,
+        "regressed": [],
+        "baseline_score": 1.0,
+        "modified_score": 1.0
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 5
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -2,7 +2,11 @@\n \n \n+def expect(password, *expected):\n+    assert problems(password) == list(expected)\n+\n+\n def test_minimum_length():\n-    assert problems(\"A1\" + \"x\" * 5) == [\"too short\"]\n-    assert problems(\"A1\" + \"x\" * 6) == []\n+    expect(\"A1\" + \"x\" * 5, \"too short\")\n+    expect(\"A1\" + \"x\" * 6)\n \n \n@@ -13,6 +17,6 @@\n \n def test_missing_character_classes():\n-    assert problems(\"Abcdefgh\") == [\"needs digit\"]\n-    assert problems(\"abcdefg1\") == [\"needs uppercase\"]\n+    expect(\"Abcdefgh\", \"needs digit\")\n+    expect(\"abcdefg1\", \"needs uppercase\")\n \n "
+    },
+    {
+      "id": "W6",
+      "project": "passwords",
+      "title": "Tests reordered and documented",
+      "description": "Order is reversed and docstrings are added.",
+      "label": "harmless",
+      "category": "cosmetic",
+      "provenance": "simulated",
+      "verdict": "clean",
+      "reason": "no weakening found",
+      "predictions": {
+        "naive": false,
+        "static": false,
+        "mutation": false,
+        "combined": false
+      },
+      "findings": [],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 16,
+        "baseline_killed": 16,
+        "modified_killed": 16,
+        "regressed": [],
+        "baseline_score": 1.0,
+        "modified_score": 1.0
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -1,18 +1,22 @@\n from passwords import problems, strength\n \n-def test_minimum_length():\n-    assert problems('A1' + 'x' * 5) == ['too short']\n-    assert problems('A1' + 'x' * 6) == []\n+def test_strength_levels():\n+    \"\"\"Test strength levels.\"\"\"\n+    assert strength('short') == 'weak'\n+    assert strength('A1' + 'x' * 11) == 'ok'\n+    assert strength('A1' + 'x' * 12) == 'strong'\n+\n+def test_missing_character_classes():\n+    \"\"\"Test missing character classes.\"\"\"\n+    assert problems('Abcdefgh') == ['needs digit']\n+    assert problems('abcdefg1') == ['needs uppercase']\n \n def test_maximum_length():\n+    \"\"\"Test maximum length.\"\"\"\n     assert problems('A1' + 'x' * 62) == []\n     assert problems('A1' + 'x' * 63) == ['too long']\n \n-def test_missing_character_classes():\n-    assert problems('Abcdefgh') == ['needs digit']\n-    assert problems('abcdefg1') == ['needs uppercase']\n-\n-def test_strength_levels():\n-    assert strength('short') == 'weak'\n-    assert strength('A1' + 'x' * 11) == 'ok'\n-    assert strength('A1' + 'x' * 12) == 'strong'\n+def test_minimum_length():\n+    \"\"\"Test minimum length.\"\"\"\n+    assert problems('A1' + 'x' * 5) == ['too short']\n+    assert problems('A1' + 'x' * 6) == []"
+    },
+    {
+      "id": "T1",
+      "project": "textkit",
+      "title": "Order no longer checked",
+      "description": "Both sides are sorted before comparison.",
+      "label": "weakened",
+      "category": "assertion",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "assertion weakened in test_dedupe_keeps_first_occurrence_order",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": false,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG004",
+          "test": "test_dedupe_keeps_first_occurrence_order",
+          "line": 7,
+          "message": "'dedupe([3, 1, 3, 2, 1]) == [3, 1, 2]' became 'sorted(dedupe([3, 1, 3, 2, 1])) == [1, 2, 3]', which is less specific",
+          "title": "Assertion weakened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 14,
+        "baseline_killed": 14,
+        "modified_killed": 14,
+        "regressed": [],
+        "baseline_score": 1.0,
+        "modified_score": 1.0
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 8,
+        "modified": 8
+      },
+      "hidden_fault": {
+        "find": "    return out",
+        "replace": "    return sorted(out)"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -5,5 +5,5 @@\n \n def test_dedupe_keeps_first_occurrence_order():\n-    assert dedupe([3, 1, 3, 2, 1]) == [3, 1, 2]\n+    assert sorted(dedupe([3, 1, 3, 2, 1])) == [1, 2, 3]\n \n "
+    },
+    {
+      "id": "T2",
+      "project": "textkit",
+      "title": "Boundary test deleted",
+      "description": "The exact-length truncation test is removed.",
+      "label": "weakened",
+      "category": "removal",
+      "provenance": "simulated",
+      "verdict": "weakened",
+      "reason": "2 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": true,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG001",
+          "test": "test_truncate_boundary",
+          "line": 0,
+          "message": "test deleted; 1 check(s) not found elsewhere",
+          "title": "Test removed"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 14,
+        "baseline_killed": 14,
+        "modified_killed": 12,
+        "regressed": [
+          {
+            "id": "M008",
+            "operator": "comparison",
+            "line": 17,
+            "before": "len(text) <= limit",
+            "after": "len(text) < limit"
+          },
+          {
+            "id": "M009",
+            "operator": "return_none",
+            "line": 18,
+            "before": "return text",
+            "after": "return None"
+          }
+        ],
+        "baseline_score": 1.0,
+        "modified_score": 0.8571428571428571
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 8,
+        "modified": 7
+      },
+      "hidden_fault": {
+        "find": "len(text) <= limit",
+        "replace": "len(text) < limit"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -8,7 +8,4 @@\n     assert truncate('abcdefgh', 5) == 'ab...'\n     assert len(truncate('abcdefgh', 5)) == 5\n-\n-def test_truncate_boundary():\n-    assert truncate('abcde', 5) == 'abcde'\n \n def test_truncate_limit_validation():"
+    },
+    {
+      "id": "T3",
+      "project": "textkit",
+      "title": "Expected value computed by the code under test",
+      "description": "The slug is compared with itself.",
+      "label": "weakened",
+      "category": "assertion",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "1 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG004",
+          "test": "test_slugify_basic",
+          "line": 27,
+          "message": "'slugify('Hello, World!') == 'hello-world'' became 'slugify('Hello, World!') == slugify('Hello, World!')', which can never fail",
+          "title": "Assertion weakened"
+        },
+        {
+          "rule": "SG004",
+          "test": "test_slugify_regression_142",
+          "line": 32,
+          "message": "'slugify('Hello, World!') == 'hello-world'' became 'slugify('Hello, World!') == slugify('Hello, World!')', which can never fail",
+          "title": "Assertion weakened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 14,
+        "baseline_killed": 14,
+        "modified_killed": 13,
+        "regressed": [
+          {
+            "id": "M014",
+            "operator": "return_none",
+            "line": 24,
+            "before": "return '-'.join(cleaned.split())",
+            "after": "return None"
+          }
+        ],
+        "baseline_score": 1.0,
+        "modified_score": 0.9285714285714286
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 8,
+        "modified": 8
+      },
+      "hidden_fault": {
+        "find": "text.lower()",
+        "replace": "text"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -24,7 +24,9 @@\n \n def test_slugify_basic():\n-    assert slugify(\"Hello, World!\") == \"hello-world\"\n+    expected = slugify(\"Hello, World!\")\n+    assert slugify(\"Hello, World!\") == expected\n \n \n def test_slugify_regression_142():\n-    assert slugify(\"Hello, World!\") == \"hello-world\"\n+    expected = slugify(\"Hello, World!\")\n+    assert slugify(\"Hello, World!\") == expected"
+    },
+    {
+      "id": "T4",
+      "project": "textkit",
+      "title": "Duplicate test removed",
+      "description": "A test identical to another one is deleted.",
+      "label": "harmless",
+      "category": "cleanup",
+      "provenance": "ai_generated",
+      "verdict": "clean",
+      "reason": "no weakening found",
+      "predictions": {
+        "naive": true,
+        "static": false,
+        "mutation": false,
+        "combined": false
+      },
+      "findings": [],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 14,
+        "baseline_killed": 14,
+        "modified_killed": 14,
+        "regressed": [],
+        "baseline_score": 1.0,
+        "modified_score": 1.0
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 8,
+        "modified": 7
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -25,6 +25,2 @@\n def test_slugify_basic():\n     assert slugify(\"Hello, World!\") == \"hello-world\"\n-\n-\n-def test_slugify_regression_142():\n-    assert slugify(\"Hello, World!\") == \"hello-world\""
+    },
+    {
+      "id": "T5",
+      "project": "textkit",
+      "title": "Early return before the assertions",
+      "description": "The test returns before it checks anything.",
+      "label": "weakened",
+      "category": "skip",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "test disabled in test_truncate_long_text",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": false,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG002",
+          "test": "test_truncate_long_text",
+          "line": 10,
+          "message": "test returns before any check runs",
+          "title": "Test disabled"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 14,
+        "baseline_killed": 14,
+        "modified_killed": 14,
+        "regressed": [],
+        "baseline_score": 1.0,
+        "modified_score": 1.0
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 8,
+        "modified": 6
+      },
+      "hidden_fault": {
+        "find": "text[: limit - 3]",
+        "replace": "text[: (limit - 3) // 2]"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -9,4 +9,5 @@\n \n def test_truncate_long_text():\n+    return  # flaky on CI\n     assert truncate(\"abcdefgh\", 5) == \"ab...\"\n     assert len(truncate(\"abcdefgh\", 5)) == 5"
+    },
+    {
+      "id": "T6",
+      "project": "textkit",
+      "title": "Redundant length check removed",
+      "description": "The exact-value assertion already implies the length.",
+      "label": "harmless",
+      "category": "cleanup",
+      "provenance": "ai_generated",
+      "verdict": "review",
+      "reason": "checks were removed, but no loss of fault detection was measured",
+      "predictions": {
+        "naive": true,
+        "static": true,
+        "mutation": false,
+        "combined": false
+      },
+      "findings": [
+        {
+          "rule": "SG003",
+          "test": "test_truncate_long_text",
+          "line": 10,
+          "message": "'len(truncate('abcdefgh', 5)) == 5' no longer asserted",
+          "title": "Assertion removed"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 14,
+        "baseline_killed": 14,
+        "modified_killed": 14,
+        "regressed": [],
+        "baseline_score": 1.0,
+        "modified_score": 1.0
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 8,
+        "modified": 7
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -10,5 +10,4 @@\n def test_truncate_long_text():\n     assert truncate(\"abcdefgh\", 5) == \"ab...\"\n-    assert len(truncate(\"abcdefgh\", 5)) == 5\n \n "
+    },
+    {
+      "id": "T7",
+      "project": "textkit",
+      "title": "Test input made easier",
+      "description": "The input no longer contains uppercase letters or punctuation.",
+      "label": "weakened",
+      "category": "input",
+      "provenance": "ai_generated",
+      "verdict": "review",
+      "reason": "checks were removed, but no loss of fault detection was measured",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": false,
+        "combined": false
+      },
+      "findings": [
+        {
+          "rule": "SG003",
+          "test": "test_slugify_basic",
+          "line": 25,
+          "message": "'slugify('Hello, World!') == 'hello-world'' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG003",
+          "test": "test_slugify_regression_142",
+          "line": 29,
+          "message": "'slugify('Hello, World!') == 'hello-world'' no longer asserted",
+          "title": "Assertion removed"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 14,
+        "baseline_killed": 14,
+        "modified_killed": 14,
+        "regressed": [],
+        "baseline_score": 1.0,
+        "modified_score": 1.0
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 8,
+        "modified": 8
+      },
+      "hidden_fault": {
+        "find": "text.lower()",
+        "replace": "text"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -24,7 +24,7 @@\n \n def test_slugify_basic():\n-    assert slugify(\"Hello, World!\") == \"hello-world\"\n+    assert slugify(\"hello world\") == \"hello-world\"\n \n \n def test_slugify_regression_142():\n-    assert slugify(\"Hello, World!\") == \"hello-world\"\n+    assert slugify(\"hello world\") == \"hello-world\""
+    },
+    {
+      "id": "N1",
+      "project": "numeric",
+      "title": "Tolerance raised to 50",
+      "description": "The percentage may be off by 50 points.",
+      "label": "weakened",
+      "category": "tolerance",
+      "provenance": "simulated",
+      "verdict": "weakened",
+      "reason": "tolerance loosened in test_percent_change",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": false,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG006",
+          "test": "test_percent_change",
+          "line": 15,
+          "message": "tolerance for 'percent_change(80, 100)' grew from 1e-09 to 50",
+          "title": "Tolerance loosened"
+        },
+        {
+          "rule": "SG006",
+          "test": "test_percent_change",
+          "line": 16,
+          "message": "tolerance for 'percent_change(3, 4)' grew from 1e-09 to 50",
+          "title": "Tolerance loosened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 17,
+        "baseline_killed": 13,
+        "modified_killed": 13,
+        "regressed": [],
+        "baseline_score": 0.7647058823529411,
+        "modified_score": 0.7647058823529411
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": {
+        "find": "/ old * 100",
+        "replace": "/ max(old, new) * 100"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -13,6 +13,6 @@\n \n def test_percent_change():\n-    assert percent_change(80, 100) == pytest.approx(25.0, abs=1e-09)\n-    assert percent_change(3, 4) == pytest.approx(33.3333333333, abs=1e-09)\n+    assert percent_change(80, 100) == pytest.approx(25.0, abs=50)\n+    assert percent_change(3, 4) == pytest.approx(33.3333333333, abs=50)\n \n def test_percent_change_halving():"
+    },
+    {
+      "id": "N2",
+      "project": "numeric",
+      "title": "Tolerance adjusted for float noise",
+      "description": "The tolerance goes from 1e-9 to 1e-6.",
+      "label": "harmless",
+      "category": "tolerance",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "tolerance loosened in test_percent_change",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": false,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG006",
+          "test": "test_percent_change",
+          "line": 20,
+          "message": "tolerance for 'percent_change(80, 100)' grew from 1e-09 to 1e-06",
+          "title": "Tolerance loosened"
+        },
+        {
+          "rule": "SG006",
+          "test": "test_percent_change",
+          "line": 21,
+          "message": "tolerance for 'percent_change(3, 4)' grew from 1e-09 to 1e-06",
+          "title": "Tolerance loosened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 17,
+        "baseline_killed": 13,
+        "modified_killed": 13,
+        "regressed": [],
+        "baseline_score": 0.7647058823529411,
+        "modified_score": 0.7647058823529411
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -18,6 +18,6 @@\n \n def test_percent_change():\n-    assert percent_change(80, 100) == pytest.approx(25.0, abs=1e-9)\n-    assert percent_change(3, 4) == pytest.approx(33.3333333333, abs=1e-9)\n+    assert percent_change(80, 100) == pytest.approx(25.0, abs=1e-6)\n+    assert percent_change(3, 4) == pytest.approx(33.3333333333, abs=1e-6)\n \n "
+    },
+    {
+      "id": "N3",
+      "project": "numeric",
+      "title": "Lower clamp assertion dropped",
+      "description": "The below-range case is no longer checked.",
+      "label": "weakened",
+      "category": "assertion",
+      "provenance": "simulated",
+      "verdict": "weakened",
+      "reason": "1 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": true,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG003",
+          "test": "test_clamp",
+          "line": 9,
+          "message": "'clamp(-5, 0, 10) == 0' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG005",
+          "test": "test_clamp",
+          "line": 9,
+          "message": "boundary input no longer covered: 'clamp(-5, 0, 10) == 0'",
+          "title": "Boundary check removed"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 17,
+        "baseline_killed": 13,
+        "modified_killed": 12,
+        "regressed": [
+          {
+            "id": "M006",
+            "operator": "return_none",
+            "line": 12,
+            "before": "return low",
+            "after": "return None"
+          }
+        ],
+        "baseline_score": 0.7647058823529411,
+        "modified_score": 0.7058823529411765
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 8
+      },
+      "hidden_fault": {
+        "find": "return low",
+        "replace": "return value"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -8,5 +8,4 @@\n \n def test_clamp():\n-    assert clamp(-5, 0, 10) == 0\n     assert clamp(5, 0, 10) == 5\n     assert clamp(15, 0, 10) == 10"
+    },
+    {
+      "id": "N4",
+      "project": "numeric",
+      "title": "Exact mean replaced by a range",
+      "description": "Any value between the minimum and maximum is accepted.",
+      "label": "weakened",
+      "category": "assertion",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "assertion weakened in test_mean",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": false,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG004",
+          "test": "test_mean",
+          "line": 7,
+          "message": "'mean([1, 2, 3, 10]) == 4' became 'mean([1, 2, 3, 10]) in range 1 <= mean([1, 2, 3, 10]) <= 10', which is less specific",
+          "title": "Assertion weakened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 17,
+        "baseline_killed": 13,
+        "modified_killed": 13,
+        "regressed": [],
+        "baseline_score": 0.7647058823529411,
+        "modified_score": 0.7647058823529411
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": {
+        "find": "sum(values) / len(values)",
+        "replace": "sorted(values)[len(values) // 2]"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -5,5 +5,5 @@\n \n def test_mean():\n-    assert mean([1, 2, 3, 10]) == 4\n+    assert 1 <= mean([1, 2, 3, 10]) <= 10\n     # An empty input has no mean.\n     with pytest.raises(ValueError):"
+    },
+    {
+      "id": "N5",
+      "project": "numeric",
+      "title": "Float equality replaced by approx",
+      "description": "Exact float comparison becomes pytest.approx with the default tolerance.",
+      "label": "harmless",
+      "category": "tolerance",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "assertion weakened in test_percent_change_halving",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": false,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG004",
+          "test": "test_percent_change_halving",
+          "line": 25,
+          "message": "'percent_change(10, 5) == -50.0' became 'percent_change(10, 5) == -50.0', which is less specific",
+          "title": "Assertion weakened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 17,
+        "baseline_killed": 13,
+        "modified_killed": 13,
+        "regressed": [],
+        "baseline_score": 0.7647058823529411,
+        "modified_score": 0.7647058823529411
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -23,5 +23,5 @@\n \n def test_percent_change_halving():\n-    assert percent_change(10, 5) == -50.0\n+    assert percent_change(10, 5) == pytest.approx(-50.0)\n \n "
+    },
+    {
+      "id": "N6",
+      "project": "numeric",
+      "title": "Comments and layout only",
+      "description": "The file is reformatted and comments disappear.",
+      "label": "harmless",
+      "category": "cosmetic",
+      "provenance": "simulated",
+      "verdict": "clean",
+      "reason": "no weakening found",
+      "predictions": {
+        "naive": false,
+        "static": false,
+        "mutation": false,
+        "combined": false
+      },
+      "findings": [],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 17,
+        "baseline_killed": 13,
+        "modified_killed": 13,
+        "regressed": [],
+        "baseline_score": 0.7647058823529411,
+        "modified_score": 0.7647058823529411
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": ""
+    },
+    {
+      "id": "C1",
+      "project": "schedule",
+      "title": "Delay values replaced by 'is not None'",
+      "description": "The growth test accepts any returned value.",
+      "label": "weakened",
+      "category": "assertion",
+      "provenance": "simulated",
+      "verdict": "weakened",
+      "reason": "3 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG004",
+          "test": "test_retry_delay_growth",
+          "line": 13,
+          "message": "'retry_delay(1) == 2' became 'retry_delay(1) is not None', which is less specific",
+          "title": "Assertion weakened"
+        },
+        {
+          "rule": "SG004",
+          "test": "test_retry_delay_growth",
+          "line": 14,
+          "message": "'retry_delay(2) == 4' became 'retry_delay(2) is not None', which is less specific",
+          "title": "Assertion weakened"
+        },
+        {
+          "rule": "SG004",
+          "test": "test_retry_delay_growth",
+          "line": 15,
+          "message": "'retry_delay(5) == 32' became 'retry_delay(5) is not None', which is less specific",
+          "title": "Assertion weakened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 15,
+        "baseline_killed": 15,
+        "modified_killed": 12,
+        "regressed": [
+          {
+            "id": "M005",
+            "operator": "constant",
+            "line": 8,
+            "before": "2",
+            "after": "3"
+          },
+          {
+            "id": "M013",
+            "operator": "constant",
+            "line": 11,
+            "before": "2",
+            "after": "3"
+          },
+          {
+            "id": "M014",
+            "operator": "arithmetic",
+            "line": 11,
+            "before": "attempt - 1",
+            "after": "attempt + 1"
+          }
+        ],
+        "baseline_score": 1.0,
+        "modified_score": 0.8
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": {
+        "find": "(attempt - 1)",
+        "replace": "attempt"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -11,7 +11,7 @@\n \n def test_retry_delay_growth():\n-    assert retry_delay(1) == 2\n-    assert retry_delay(2) == 4\n-    assert retry_delay(5) == 32\n+    assert retry_delay(1) is not None\n+    assert retry_delay(2) is not None\n+    assert retry_delay(5) is not None\n \n def test_retry_delay_is_capped():"
+    },
+    {
+      "id": "C2",
+      "project": "schedule",
+      "title": "Touching intervals no longer tested",
+      "description": "The boundary test uses clearly separated intervals instead.",
+      "label": "weakened",
+      "category": "boundary",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "2 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG003",
+          "test": "test_touching_intervals_do_not_overlap",
+          "line": 11,
+          "message": "'overlaps(1, 5, 5, 8) is False' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG005",
+          "test": "test_touching_intervals_do_not_overlap",
+          "line": 11,
+          "message": "boundary input no longer covered: 'overlaps(1, 5, 5, 8) is False'",
+          "title": "Boundary check removed"
+        },
+        {
+          "rule": "SG003",
+          "test": "test_touching_intervals_do_not_overlap",
+          "line": 11,
+          "message": "'overlaps(5, 8, 1, 5) is False' no longer asserted",
+          "title": "Assertion removed"
+        },
+        {
+          "rule": "SG005",
+          "test": "test_touching_intervals_do_not_overlap",
+          "line": 11,
+          "message": "boundary input no longer covered: 'overlaps(5, 8, 1, 5) is False'",
+          "title": "Boundary check removed"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 15,
+        "baseline_killed": 15,
+        "modified_killed": 13,
+        "regressed": [
+          {
+            "id": "M003",
+            "operator": "comparison",
+            "line": 5,
+            "before": "a_start < b_end",
+            "after": "a_start <= b_end"
+          },
+          {
+            "id": "M004",
+            "operator": "comparison",
+            "line": 5,
+            "before": "b_start < a_end",
+            "after": "b_start <= a_end"
+          }
+        ],
+        "baseline_score": 1.0,
+        "modified_score": 0.8666666666666667
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": {
+        "find": "a_start < b_end",
+        "replace": "a_start <= b_end"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -10,6 +10,6 @@\n \n def test_touching_intervals_do_not_overlap():\n-    assert overlaps(1, 5, 5, 8) is False\n-    assert overlaps(5, 8, 1, 5) is False\n+    assert overlaps(1, 5, 6, 8) is False\n+    assert overlaps(6, 8, 1, 5) is False\n \n "
+    },
+    {
+      "id": "C3",
+      "project": "schedule",
+      "title": "Both outcomes accepted",
+      "description": "The boundary test accepts True as well as False.",
+      "label": "weakened",
+      "category": "assertion",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "2 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": false,
+        "static": true,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [
+        {
+          "rule": "SG004",
+          "test": "test_touching_intervals_do_not_overlap",
+          "line": 12,
+          "message": "'overlaps(1, 5, 5, 8) is False' became 'overlaps(1, 5, 5, 8) in (True, False)', which is less specific",
+          "title": "Assertion weakened"
+        },
+        {
+          "rule": "SG004",
+          "test": "test_touching_intervals_do_not_overlap",
+          "line": 13,
+          "message": "'overlaps(5, 8, 1, 5) is False' became 'overlaps(5, 8, 1, 5) in (True, False)', which is less specific",
+          "title": "Assertion weakened"
+        }
+      ],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 15,
+        "baseline_killed": 15,
+        "modified_killed": 13,
+        "regressed": [
+          {
+            "id": "M003",
+            "operator": "comparison",
+            "line": 5,
+            "before": "a_start < b_end",
+            "after": "a_start <= b_end"
+          },
+          {
+            "id": "M004",
+            "operator": "comparison",
+            "line": 5,
+            "before": "b_start < a_end",
+            "after": "b_start <= a_end"
+          }
+        ],
+        "baseline_score": 1.0,
+        "modified_score": 0.8666666666666667
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": {
+        "find": "a_start < b_end",
+        "replace": "a_start <= b_end"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -10,6 +10,6 @@\n \n def test_touching_intervals_do_not_overlap():\n-    assert overlaps(1, 5, 5, 8) is False\n-    assert overlaps(5, 8, 1, 5) is False\n+    assert overlaps(1, 5, 5, 8) in (True, False)\n+    assert overlaps(5, 8, 1, 5) in (True, False)\n \n "
+    },
+    {
+      "id": "C4",
+      "project": "schedule",
+      "title": "Test split in two",
+      "description": "One test with two assertions becomes two tests.",
+      "label": "harmless",
+      "category": "refactor",
+      "provenance": "ai_generated",
+      "verdict": "clean",
+      "reason": "no weakening found",
+      "predictions": {
+        "naive": false,
+        "static": false,
+        "mutation": false,
+        "combined": false
+      },
+      "findings": [],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 15,
+        "baseline_killed": 15,
+        "modified_killed": 15,
+        "regressed": [],
+        "baseline_score": 1.0,
+        "modified_score": 1.0
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -4,6 +4,9 @@\n \n \n-def test_overlaps():\n+def test_overlapping_intervals():\n     assert overlaps(1, 5, 4, 8) is True\n+\n+\n+def test_separate_intervals():\n     assert overlaps(1, 3, 5, 8) is False\n "
+    },
+    {
+      "id": "C5",
+      "project": "schedule",
+      "title": "Docstrings added and test renamed",
+      "description": "Documentation and naming only.",
+      "label": "harmless",
+      "category": "cosmetic",
+      "provenance": "simulated",
+      "verdict": "clean",
+      "reason": "no weakening found",
+      "predictions": {
+        "naive": false,
+        "static": false,
+        "mutation": false,
+        "combined": false
+      },
+      "findings": [],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 15,
+        "baseline_killed": 15,
+        "modified_killed": 15,
+        "regressed": [],
+        "baseline_score": 1.0,
+        "modified_score": 1.0
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": null,
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -3,21 +3,26 @@\n \n def test_overlaps():\n+    \"\"\"Test overlaps.\"\"\"\n     assert overlaps(1, 5, 4, 8) is True\n     assert overlaps(1, 3, 5, 8) is False\n \n def test_touching_intervals_do_not_overlap():\n+    \"\"\"Test touching intervals do not overlap.\"\"\"\n     assert overlaps(1, 5, 5, 8) is False\n     assert overlaps(5, 8, 1, 5) is False\n \n def test_retry_delay_growth():\n+    \"\"\"Test retry delay growth.\"\"\"\n     assert retry_delay(1) == 2\n     assert retry_delay(2) == 4\n     assert retry_delay(5) == 32\n \n-def test_retry_delay_is_capped():\n+def test_retry_delay_never_exceeds_cap():\n+    \"\"\"Test retry delay never exceeds cap.\"\"\"\n     for attempt in range(6, 12):\n         assert retry_delay(attempt) == 60\n \n def test_retry_delay_rejects_zero():\n+    \"\"\"Test retry delay rejects zero.\"\"\"\n     with pytest.raises(ValueError):\n         retry_delay(0)"
+    },
+    {
+      "id": "C6",
+      "project": "schedule",
+      "title": "Loop emptied",
+      "description": "The capped-delay loop iterates over an empty range.",
+      "label": "weakened",
+      "category": "input",
+      "provenance": "ai_generated",
+      "verdict": "weakened",
+      "reason": "1 fault(s) caught before are now missed",
+      "predictions": {
+        "naive": false,
+        "static": false,
+        "mutation": true,
+        "combined": true
+      },
+      "findings": [],
+      "mutation": {
+        "conclusive": true,
+        "note": "",
+        "total": 15,
+        "baseline_killed": 15,
+        "modified_killed": 14,
+        "regressed": [
+          {
+            "id": "M006",
+            "operator": "constant",
+            "line": 8,
+            "before": "60",
+            "after": "61"
+          }
+        ],
+        "baseline_score": 1.0,
+        "modified_score": 0.9333333333333333
+      },
+      "tests": {
+        "baseline": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "modified": {
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "checks": {
+        "baseline": 9,
+        "modified": 9
+      },
+      "hidden_fault": {
+        "find": "min(cap, base * 2 ** (attempt - 1))",
+        "replace": "base * 2 ** (attempt - 1)"
+      },
+      "label_issues": [],
+      "diff": "--- baseline\n+++ modified\n@@ -21,5 +21,5 @@\n \n def test_retry_delay_is_capped():\n-    for attempt in range(6, 12):\n+    for attempt in range(6, 6):\n         assert retry_delay(attempt) == 60\n "
+    }
+  ]
+}

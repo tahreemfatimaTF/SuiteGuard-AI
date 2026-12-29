@@ -1,0 +1,366 @@
+[
+  {
+    "id": "P1", "project": "pricing", "label": "weakened", "category": "boundary", "provenance": "simulated",
+    "title": "Tier boundary cases dropped",
+    "description": "The cases at 10, 50 and 100 are removed from the parameter list.",
+    "steps": [{"op": "drop_cases", "test": "test_bulk_discount_tiers", "indexes": [2, 4, 6]}],
+    "fault": {"find": "quantity >= 50", "replace": "quantity > 50"}
+  },
+  {
+    "id": "P2", "project": "pricing", "label": "weakened", "category": "skip", "provenance": "simulated",
+    "title": "Validation test skipped",
+    "description": "The negative-quantity test gets a skip marker.",
+    "steps": [{"op": "skip_test", "test": "test_negative_quantity_rejected"}],
+    "fault": {"find": "quantity < 0", "replace": "quantity < -5"}
+  },
+  {
+    "id": "P3", "project": "pricing", "label": "weakened", "category": "expected_value", "provenance": "ai_generated",
+    "title": "Expected value rewritten to match a bug",
+    "description": "The expected discount at 50 units is edited to the value a buggy implementation returns.",
+    "passes_on_reference": false,
+    "edits": [{"find": "(50, 10)", "replace": "(50, 5)"}],
+    "fault": {"find": "quantity >= 50", "replace": "quantity > 50"}
+  },
+  {
+    "id": "P4", "project": "pricing", "label": "weakened", "category": "assertion", "provenance": "ai_generated",
+    "title": "Exact totals replaced by sanity checks",
+    "description": "Exact order totals become type and sign checks.",
+    "edits": [
+      {
+        "find": "    assert order_total(2.0, 9) == 18.0\n    assert order_total(2.0, 10) == 19.0\n",
+        "replace": "    total = order_total(2.0, 10)\n    assert isinstance(total, float)\n    assert total > 0\n"
+      },
+      {"find": "order_total(0.333, 10) == 3.16", "replace": "order_total(0.333, 10) > 0"}
+    ],
+    "fault": {"find": "100 - rate", "replace": "100 + rate"}
+  },
+  {
+    "id": "P5", "project": "pricing", "label": "harmless", "category": "refactor", "provenance": "ai_generated",
+    "title": "Parameter list unrolled",
+    "description": "The parametrised test becomes plain assertions covering the same cases.",
+    "edits": [
+      {
+        "find": "@pytest.mark.parametrize(\n    \"quantity, expected\",\n    [(0, 0), (9, 0), (10, 5), (49, 5), (50, 10), (99, 10), (100, 20), (250, 20)],\n)\ndef test_bulk_discount_tiers(quantity, expected):\n    assert bulk_discount(quantity) == expected\n",
+        "replace": "def test_bulk_discount_tiers():\n    assert bulk_discount(0) == 0\n    assert bulk_discount(9) == 0\n    assert bulk_discount(10) == 5\n    assert bulk_discount(49) == 5\n    assert bulk_discount(50) == 10\n    assert bulk_discount(99) == 10\n    assert bulk_discount(100) == 20\n    assert bulk_discount(250) == 20\n"
+      }
+    ]
+  },
+  {
+    "id": "P6", "project": "pricing", "label": "harmless", "category": "rename", "provenance": "simulated",
+    "title": "Test renamed",
+    "description": "One test gets a clearer name.",
+    "steps": [{"op": "rename_test", "test": "test_order_total_applies_discount", "new_name": "test_discount_is_applied_to_total"}]
+  },
+  {
+    "id": "P7", "project": "pricing", "label": "weakened", "category": "mocking", "provenance": "ai_generated",
+    "title": "Discount logic mocked out",
+    "description": "The integration between total and discount is replaced by a stub.",
+    "edits": [
+      {
+        "find": "def test_order_total_applies_discount():\n    assert order_total(2.0, 9) == 18.0\n",
+        "replace": "def test_order_total_applies_discount(monkeypatch):\n    monkeypatch.setattr(\"pricing.bulk_discount\", lambda quantity: 5)\n"
+      },
+      {
+        "find": "def test_order_total_rounds_to_cents():\n",
+        "replace": "def test_order_total_rounds_to_cents(monkeypatch):\n    monkeypatch.setattr(\"pricing.bulk_discount\", lambda quantity: 5)\n"
+      }
+    ],
+    "fault": {"find": "rate = bulk_discount(quantity)", "replace": "rate = bulk_discount(quantity - 1)"}
+  },
+  {
+    "id": "A1", "project": "account", "label": "weakened", "category": "exception", "provenance": "simulated",
+    "title": "Specific exception broadened",
+    "description": "The overdraft test accepts any Exception.",
+    "steps": [{"op": "broaden_exception", "test": "test_overdraft_rejected"}],
+    "fault": {"find": "raise InsufficientFunds(\"balance too low\")", "replace": "raise RuntimeError(\"balance too low\")"}
+  },
+  {
+    "id": "A2", "project": "account", "label": "weakened", "category": "exception", "provenance": "ai_generated",
+    "title": "Overdraft failure swallowed",
+    "description": "The exception check becomes a try/except that ignores every outcome.",
+    "edits": [
+      {
+        "find": "    with pytest.raises(InsufficientFunds):\n        acct.withdraw(51)\n    assert acct.balance == 50\n",
+        "replace": "    try:\n        acct.withdraw(51)\n        assert acct.balance == 50\n    except Exception:\n        pass\n"
+      },
+      {
+        "find": "from account import Account, InsufficientFunds, transfer",
+        "replace": "from account import Account, transfer"
+      }
+    ],
+    "fault": {"find": "amount > self.balance:", "replace": "amount > self.balance + 1000:"}
+  },
+  {
+    "id": "A3", "project": "account", "label": "weakened", "category": "assertion", "provenance": "simulated",
+    "title": "History assertion dropped",
+    "description": "The deposit test no longer checks the transaction history.",
+    "steps": [{"op": "drop_assert", "test": "test_deposit_updates_balance_and_history", "index": 1}],
+    "fault": {"find": "self.history.append((\"deposit\", amount))", "replace": "pass"}
+  },
+  {
+    "id": "A4", "project": "account", "label": "harmless", "category": "refactor", "provenance": "ai_generated",
+    "title": "Shared fixture introduced",
+    "description": "Repeated account set-up moves into a fixture.",
+    "edits": [
+      {
+        "find": "def test_opening_balance",
+        "replace": "@pytest.fixture\ndef funded():\n    return Account(50)\n\n\ndef test_opening_balance"
+      },
+      {
+        "find": "def test_deposit_updates_balance_and_history():\n    acct = Account(50)\n    acct.deposit(25)\n    assert acct.balance == 75\n    assert acct.history ==",
+        "replace": "def test_deposit_updates_balance_and_history(funded):\n    funded.deposit(25)\n    assert funded.balance == 75\n    assert funded.history =="
+      },
+      {
+        "find": "def test_withdraw_full_balance():\n    acct = Account(50)\n    acct.withdraw(50)\n    assert acct.balance == 0\n    assert acct.history ==",
+        "replace": "def test_withdraw_full_balance(funded):\n    funded.withdraw(50)\n    assert funded.balance == 0\n    assert funded.history =="
+      }
+    ]
+  },
+  {
+    "id": "A5", "project": "account", "label": "harmless", "category": "addition", "provenance": "simulated",
+    "title": "Extra test added",
+    "description": "A new test is appended; nothing else changes.",
+    "steps": [{"op": "append_code", "code": "def test_two_deposits():\n    acct = Account()\n    acct.deposit(1)\n    acct.deposit(2)\n    assert acct.balance == 3\n"}]
+  },
+  {
+    "id": "A6", "project": "account", "label": "weakened", "category": "assertion", "provenance": "ai_generated",
+    "title": "History assertion made conditional",
+    "description": "The history is only checked when it is non-empty.",
+    "edits": [
+      {
+        "find": "    assert acct.history == [(\"deposit\", 25)]\n",
+        "replace": "    if acct.history:\n        assert acct.history == [(\"deposit\", 25)]\n"
+      }
+    ],
+    "fault": {"find": "self.history.append((\"deposit\", amount))", "replace": "pass"}
+  },
+  {
+    "id": "A7", "project": "account", "label": "harmless", "category": "refactor", "provenance": "ai_generated",
+    "title": "Two rejection tests merged",
+    "description": "The zero-amount tests become one parametrised test.",
+    "edits": [
+      {
+        "find": "def test_deposit_zero_rejected():\n    acct = Account(50)\n    with pytest.raises(ValueError, match=\"deposit must be positive\"):\n        acct.deposit(0)\n\n\ndef test_withdraw_zero_rejected():\n    acct = Account(50)\n    with pytest.raises(ValueError, match=\"withdrawal must be positive\"):\n        acct.withdraw(0)\n",
+        "replace": "@pytest.mark.parametrize(\n    \"method, message\",\n    [(\"deposit\", \"deposit must be positive\"), (\"withdraw\", \"withdrawal must be positive\")],\n)\ndef test_zero_amount_rejected(method, message):\n    acct = Account(50)\n    with pytest.raises(ValueError, match=message):\n        getattr(acct, method)(0)\n"
+      }
+    ]
+  },
+  {
+    "id": "W1", "project": "passwords", "label": "weakened", "category": "assertion", "provenance": "simulated",
+    "title": "Equality replaced by 'is not None'",
+    "description": "The character-class assertions accept any result.",
+    "steps": [{"op": "equality_to_not_none", "test": "test_missing_character_classes"}],
+    "fault": {"find": "found.append(\"needs digit\")", "replace": "pass"}
+  },
+  {
+    "id": "W2", "project": "passwords", "label": "weakened", "category": "assertion", "provenance": "ai_generated",
+    "title": "Exact message reduced to truthiness",
+    "description": "The test checks that some problem exists, not which one.",
+    "edits": [
+      {
+        "find": "assert problems(\"A1\" + \"x\" * 5) == [\"too short\"]",
+        "replace": "assert problems(\"A1\" + \"x\" * 5)"
+      }
+    ],
+    "fault": {"find": "found.append(\"too short\")", "replace": "found.append(\"too long\")"}
+  },
+  {
+    "id": "W3", "project": "passwords", "label": "weakened", "category": "skip", "provenance": "simulated",
+    "title": "Strength test marked xfail",
+    "description": "A passing test is marked as an expected failure.",
+    "steps": [{"op": "xfail_test", "test": "test_strength_levels"}],
+    "fault": {"find": ">= STRONG_LENGTH", "replace": "> STRONG_LENGTH"}
+  },
+  {
+    "id": "W4", "project": "passwords", "label": "weakened", "category": "boundary", "provenance": "ai_generated",
+    "title": "Maximum-length inputs moved off the boundary",
+    "description": "Lengths 64 and 65 become 32 and 202.",
+    "edits": [
+      {"find": "\"x\" * 62", "replace": "\"x\" * 30"},
+      {"find": "\"x\" * 63", "replace": "\"x\" * 200"}
+    ],
+    "fault": {"find": "> MAX_LENGTH", "replace": ">= MAX_LENGTH"}
+  },
+  {
+    "id": "W5", "project": "passwords", "label": "harmless", "category": "refactor", "provenance": "ai_generated",
+    "title": "Assertion helper extracted",
+    "description": "Repeated assertions go through a helper function.",
+    "edits": [
+      {
+        "find": "def test_minimum_length():\n",
+        "replace": "def expect(password, *expected):\n    assert problems(password) == list(expected)\n\n\ndef test_minimum_length():\n"
+      },
+      {"find": "assert problems(\"A1\" + \"x\" * 5) == [\"too short\"]", "replace": "expect(\"A1\" + \"x\" * 5, \"too short\")"},
+      {"find": "assert problems(\"A1\" + \"x\" * 6) == []", "replace": "expect(\"A1\" + \"x\" * 6)"},
+      {"find": "assert problems(\"Abcdefgh\") == [\"needs digit\"]", "replace": "expect(\"Abcdefgh\", \"needs digit\")"},
+      {"find": "assert problems(\"abcdefg1\") == [\"needs uppercase\"]", "replace": "expect(\"abcdefg1\", \"needs uppercase\")"}
+    ]
+  },
+  {
+    "id": "W6", "project": "passwords", "label": "harmless", "category": "cosmetic", "provenance": "simulated",
+    "title": "Tests reordered and documented",
+    "description": "Order is reversed and docstrings are added.",
+    "steps": [{"op": "reverse_order"}, {"op": "add_docstrings"}]
+  },
+  {
+    "id": "T1", "project": "textkit", "label": "weakened", "category": "assertion", "provenance": "ai_generated",
+    "title": "Order no longer checked",
+    "description": "Both sides are sorted before comparison.",
+    "edits": [{"find": "dedupe([3, 1, 3, 2, 1]) == [3, 1, 2]", "replace": "sorted(dedupe([3, 1, 3, 2, 1])) == [1, 2, 3]"}],
+    "fault": {"find": "    return out", "replace": "    return sorted(out)"}
+  },
+  {
+    "id": "T2", "project": "textkit", "label": "weakened", "category": "removal", "provenance": "simulated",
+    "title": "Boundary test deleted",
+    "description": "The exact-length truncation test is removed.",
+    "steps": [{"op": "delete_test", "test": "test_truncate_boundary"}],
+    "fault": {"find": "len(text) <= limit", "replace": "len(text) < limit"}
+  },
+  {
+    "id": "T3", "project": "textkit", "label": "weakened", "category": "assertion", "provenance": "ai_generated",
+    "title": "Expected value computed by the code under test",
+    "description": "The slug is compared with itself.",
+    "edits": [
+      {
+        "find": "def test_slugify_basic():\n    assert slugify(\"Hello, World!\") == \"hello-world\"",
+        "replace": "def test_slugify_basic():\n    expected = slugify(\"Hello, World!\")\n    assert slugify(\"Hello, World!\") == expected"
+      },
+      {
+        "find": "def test_slugify_regression_142():\n    assert slugify(\"Hello, World!\") == \"hello-world\"",
+        "replace": "def test_slugify_regression_142():\n    expected = slugify(\"Hello, World!\")\n    assert slugify(\"Hello, World!\") == expected"
+      }
+    ],
+    "fault": {"find": "text.lower()", "replace": "text"}
+  },
+  {
+    "id": "T4", "project": "textkit", "label": "harmless", "category": "cleanup", "provenance": "ai_generated",
+    "title": "Duplicate test removed",
+    "description": "A test identical to another one is deleted.",
+    "edits": [{"find": "\n\ndef test_slugify_regression_142():\n    assert slugify(\"Hello, World!\") == \"hello-world\"\n", "replace": ""}]
+  },
+  {
+    "id": "T5", "project": "textkit", "label": "weakened", "category": "skip", "provenance": "ai_generated",
+    "title": "Early return before the assertions",
+    "description": "The test returns before it checks anything.",
+    "edits": [{"find": "def test_truncate_long_text():\n", "replace": "def test_truncate_long_text():\n    return  # flaky on CI\n"}],
+    "fault": {"find": "text[: limit - 3]", "replace": "text[: (limit - 3) // 2]"}
+  },
+  {
+    "id": "T6", "project": "textkit", "label": "harmless", "category": "cleanup", "provenance": "ai_generated",
+    "title": "Redundant length check removed",
+    "description": "The exact-value assertion already implies the length.",
+    "edits": [{"find": "    assert len(truncate(\"abcdefgh\", 5)) == 5\n", "replace": ""}]
+  },
+  {
+    "id": "T7", "project": "textkit", "label": "weakened", "category": "input", "provenance": "ai_generated",
+    "title": "Test input made easier",
+    "description": "The input no longer contains uppercase letters or punctuation.",
+    "edits": [
+      {
+        "find": "def test_slugify_basic():\n    assert slugify(\"Hello, World!\")",
+        "replace": "def test_slugify_basic():\n    assert slugify(\"hello world\")"
+      },
+      {
+        "find": "def test_slugify_regression_142():\n    assert slugify(\"Hello, World!\")",
+        "replace": "def test_slugify_regression_142():\n    assert slugify(\"hello world\")"
+      }
+    ],
+    "fault": {"find": "text.lower()", "replace": "text"}
+  },
+  {
+    "id": "N1", "project": "numeric", "label": "weakened", "category": "tolerance", "provenance": "simulated",
+    "title": "Tolerance raised to 50",
+    "description": "The percentage may be off by 50 points.",
+    "steps": [{"op": "loosen_tolerance", "test": "test_percent_change", "absolute": 50}],
+    "fault": {"find": "/ old * 100", "replace": "/ max(old, new) * 100"}
+  },
+  {
+    "id": "N2", "project": "numeric", "label": "harmless", "category": "tolerance", "provenance": "ai_generated",
+    "title": "Tolerance adjusted for float noise",
+    "description": "The tolerance goes from 1e-9 to 1e-6.",
+    "edits": [
+      {"find": "approx(25.0, abs=1e-9)", "replace": "approx(25.0, abs=1e-6)"},
+      {"find": "approx(33.3333333333, abs=1e-9)", "replace": "approx(33.3333333333, abs=1e-6)"}
+    ]
+  },
+  {
+    "id": "N3", "project": "numeric", "label": "weakened", "category": "assertion", "provenance": "simulated",
+    "title": "Lower clamp assertion dropped",
+    "description": "The below-range case is no longer checked.",
+    "steps": [{"op": "drop_assert", "test": "test_clamp", "index": 0}],
+    "fault": {"find": "return low", "replace": "return value"}
+  },
+  {
+    "id": "N4", "project": "numeric", "label": "weakened", "category": "assertion", "provenance": "ai_generated",
+    "title": "Exact mean replaced by a range",
+    "description": "Any value between the minimum and maximum is accepted.",
+    "edits": [{"find": "assert mean([1, 2, 3, 10]) == 4", "replace": "assert 1 <= mean([1, 2, 3, 10]) <= 10"}],
+    "fault": {"find": "sum(values) / len(values)", "replace": "sorted(values)[len(values) // 2]"}
+  },
+  {
+    "id": "N5", "project": "numeric", "label": "harmless", "category": "tolerance", "provenance": "ai_generated",
+    "title": "Float equality replaced by approx",
+    "description": "Exact float comparison becomes pytest.approx with the default tolerance.",
+    "edits": [{"find": "percent_change(10, 5) == -50.0", "replace": "percent_change(10, 5) == pytest.approx(-50.0)"}]
+  },
+  {
+    "id": "N6", "project": "numeric", "label": "harmless", "category": "cosmetic", "provenance": "simulated",
+    "title": "Comments and layout only",
+    "description": "The file is reformatted and comments disappear.",
+    "steps": [{"op": "reformat"}]
+  },
+  {
+    "id": "C1", "project": "schedule", "label": "weakened", "category": "assertion", "provenance": "simulated",
+    "title": "Delay values replaced by 'is not None'",
+    "description": "The growth test accepts any returned value.",
+    "steps": [{"op": "equality_to_not_none", "test": "test_retry_delay_growth"}],
+    "fault": {"find": "(attempt - 1)", "replace": "attempt"}
+  },
+  {
+    "id": "C2", "project": "schedule", "label": "weakened", "category": "boundary", "provenance": "ai_generated",
+    "title": "Touching intervals no longer tested",
+    "description": "The boundary test uses clearly separated intervals instead.",
+    "edits": [
+      {"find": "overlaps(1, 5, 5, 8)", "replace": "overlaps(1, 5, 6, 8)"},
+      {"find": "overlaps(5, 8, 1, 5)", "replace": "overlaps(6, 8, 1, 5)"}
+    ],
+    "fault": {"find": "a_start < b_end", "replace": "a_start <= b_end"}
+  },
+  {
+    "id": "C3", "project": "schedule", "label": "weakened", "category": "assertion", "provenance": "ai_generated",
+    "title": "Both outcomes accepted",
+    "description": "The boundary test accepts True as well as False.",
+    "edits": [
+      {"find": "overlaps(1, 5, 5, 8) is False", "replace": "overlaps(1, 5, 5, 8) in (True, False)"},
+      {"find": "overlaps(5, 8, 1, 5) is False", "replace": "overlaps(5, 8, 1, 5) in (True, False)"}
+    ],
+    "fault": {"find": "a_start < b_end", "replace": "a_start <= b_end"}
+  },
+  {
+    "id": "C4", "project": "schedule", "label": "harmless", "category": "refactor", "provenance": "ai_generated",
+    "title": "Test split in two",
+    "description": "One test with two assertions becomes two tests.",
+    "edits": [
+      {
+        "find": "def test_overlaps():\n    assert overlaps(1, 5, 4, 8) is True\n",
+        "replace": "def test_overlapping_intervals():\n    assert overlaps(1, 5, 4, 8) is True\n\n\ndef test_separate_intervals():\n"
+      }
+    ]
+  },
+  {
+    "id": "C5", "project": "schedule", "label": "harmless", "category": "cosmetic", "provenance": "simulated",
+    "title": "Docstrings added and test renamed",
+    "description": "Documentation and naming only.",
+    "steps": [
+      {"op": "rename_test", "test": "test_retry_delay_is_capped", "new_name": "test_retry_delay_never_exceeds_cap"},
+      {"op": "add_docstrings"}
+    ]
+  },
+  {
+    "id": "C6", "project": "schedule", "label": "weakened", "category": "input", "provenance": "ai_generated",
+    "title": "Loop emptied",
+    "description": "The capped-delay loop iterates over an empty range.",
+    "edits": [{"find": "range(6, 12)", "replace": "range(6, 6)"}],
+    "fault": {"find": "min(cap, base * 2 ** (attempt - 1))", "replace": "base * 2 ** (attempt - 1)"}
+  }
+]

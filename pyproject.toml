@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "suiteguard-ai"
+version = "0.1.0"
+description = "Detects when a change to a test suite makes it weaker"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = ["pytest>=8"]
+
+[project.optional-dependencies]
+dev = ["pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+suiteguard = "suiteguard.cli:main"
+
+[tool.setuptools]
+packages = ["suiteguard"]
+
+[tool.setuptools.package-data]
+suiteguard = ["dashboard.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = [".suiteguard_work"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# These files import a sibling module by bare name, which ruff takes for a third-party package.
+"benchmarks/projects/*" = ["I001"]
+"examples/*" = ["I001"]

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuiteGuard AI benchmark</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --muted: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,.10);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --quiet: #9dc8f7;
+  --good: #0aac23; --bad: #dc3c3d; --add: #e6f6e8; --del: #fdeaea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --muted: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.10);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --quiet: #1757ac;
+    --add: #12301a; --del: #3a1b1b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 28px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 0 0 2px; }
+h3 { font-size: 14px; margin: 16px 0 4px; }
+p { margin: 0; }
+.muted { color: var(--muted); font-size: 13px; }
+.lead { max-width: 75ch; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 24px 0 16px; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: none; color: var(--ink); font: inherit; padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--ink); color: var(--surface); }
+:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; min-width: 0; }
+.tile { grid-column: span 3; } .wide { grid-column: span 7; } .narrow { grid-column: span 5; } .full { grid-column: 1 / -1; }
+.value { font-size: 32px; font-weight: 600; line-height: 1.25; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0; font-size: 13px; color: var(--muted); }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.dotkey { border-radius: 50%; }
+.group { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--grid); }
+.hbar { display: flex; align-items: center; gap: 8px; height: 16px; margin: 2px 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+.track { flex: 1; height: 12px; }
+.fill { height: 100%; border-radius: 0 4px 4px 0; min-width: 1px; }
+.hbar span { width: 48px; text-align: right; }
+.matrix { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 6px; margin-top: 12px; font-size: 13px; }
+.cell { border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.cell b { display: block; font-size: 24px; line-height: 1.2; }
+.cell.ok { background: var(--add); } .cell.err { background: var(--del); }
+.dumb { display: grid; grid-template-columns: 290px 1fr 104px; gap: 12px; align-items: center; min-height: 24px; font-size: 13px; }
+.dumb:hover { background: var(--page); }
+.dumb .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dumb .num { font-variant-numeric: tabular-nums; text-align: right; }
+.plot { position: relative; height: 24px; background: linear-gradient(var(--grid), var(--grid)) center / 100% 1px no-repeat; }
+.link { position: absolute; top: 11px; height: 2px; background: var(--axis); }
+.dot { position: absolute; top: 6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid var(--surface); box-sizing: content-box; margin-top: -2px; }
+.scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 13px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+tr.row { cursor: pointer; } tr.row:hover { background: var(--page); }
+td button { border: 0; background: none; color: var(--ink); font: inherit; padding: 0; cursor: pointer; text-align: left; font-weight: 600; }
+.state { white-space: nowrap; }
+.state i { font-style: normal; font-weight: 700; margin-right: 5px; }
+.state .good { color: var(--good); } .state .bad { color: var(--bad); }
+pre { margin: 6px 0 0; padding: 12px; background: var(--page); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; font: 12.5px/1.5 ui-monospace, Consolas, monospace; }
+pre div { min-height: 1.5em; } .plus { background: var(--add); } .minus { background: var(--del); }
+ul { margin: 4px 0; padding-left: 20px; }
+select, input { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 6px 10px; }
+#tip { position: fixed; pointer-events: none; z-index: 5; background: var(--ink); color: var(--surface); font-size: 12.5px; padding: 8px 10px; border-radius: 8px; max-width: 320px; white-space: pre-line; }
+@media (max-width: 860px) {
+  .tile { grid-column: span 6; } .wide, .narrow { grid-column: 1 / -1; }
+  .dumb { grid-template-columns: 130px 1fr 96px; } .group { grid-template-columns: 1fr; gap: 2px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>SuiteGuard AI</h1>
+  <p class="lead">Detects when a change to a test suite makes it weaker. Every figure below comes from the test executions of this run.</p>
+  <p class="muted" id="meta"></p>
+
+  <div class="bar">
+    <div class="seg" id="provenance" role="group" aria-label="Scenario origin"></div>
+    <span class="muted" id="origin"></span>
+  </div>
+
+  <div class="grid">
+    <div class="card tile"><p class="muted">Precision</p><p class="value" id="precision"></p><p class="muted" id="precision-ci"></p></div>
+    <div class="card tile"><p class="muted">Recall</p><p class="value" id="recall"></p><p class="muted" id="recall-ci"></p></div>
+    <div class="card tile"><p class="muted">F1 score</p><p class="value" id="f1"></p><p class="muted" id="f1-note"></p></div>
+    <div class="card tile"><p class="muted">Mutation score, weakened suites</p><p class="value" id="mutation"></p><p class="muted" id="mutation-note"></p></div>
+
+    <section class="card wide">
+      <h2>Detector comparison</h2>
+      <p class="muted">Same scenarios, four ways to decide</p>
+      <div class="legend" id="detector-legend"></div>
+      <div id="detectors"></div>
+    </section>
+
+    <section class="card narrow">
+      <h2>Confusion matrix</h2>
+      <label class="muted">Detector <select id="matrix-detector"></select></label>
+      <div class="matrix" id="matrix"></div>
+      <h2 style="margin-top:24px">Findings by rule</h2>
+      <p class="muted">Number of static findings</p>
+      <div id="rules" style="margin-top:8px"></div>
+    </section>
+
+    <section class="card full">
+      <h2>Mutation score before and after the change</h2>
+      <p class="muted">Share of injected faults the suite catches. A gap means the modified suite misses faults it used to catch.</p>
+      <div class="legend"><span><i class="key dotkey" style="background:var(--s2)"></i>Baseline suite</span><span><i class="key dotkey" style="background:var(--s1)"></i>Modified suite</span></div>
+      <div id="scores"></div>
+    </section>
+
+    <section class="card full">
+      <h2>Scenarios</h2>
+      <div class="bar" style="margin:10px 0">
+        <label>Label <select id="label"><option value="">All</option><option value="weakened">Weakened</option><option value="harmless">Harmless</option></select></label>
+        <label>Result <select id="outcome"><option value="">All</option><option value="right">Correct</option><option value="wrong">Misclassified</option></select></label>
+        <label>Search <input id="search" type="search"></label>
+        <span class="muted" id="count"></span>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Scenario</th><th>Origin</th><th>Label</th><th>SuiteGuard verdict</th><th>Result</th><th>Mutation score</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </section>
+  </div>
+</main>
+<div id="tip" hidden></div>
+<script>
+const DATA = __SUITEGUARD_DATA__;
+const ORIGINS = {
+  all: ["All scenarios", "AI-generated and simulated scenarios together"],
+  ai_generated: ["AI-generated", "Test edits written by a language model for this benchmark, not recorded from an agent at work"],
+  simulated: ["Simulated", "Test edits made by deterministic scripts, with no language model involved"],
+};
+const SERIES = [["precision", "Precision", "--s1"], ["recall", "Recall", "--s2"], ["f1", "F1 score", "--s3"]];
+const $ = id => document.getElementById(id);
+const pct = (v, digits = 1) => v === null || v === undefined ? "n/a" : (v * 100).toFixed(digits) + "%";
+let origin = "all";
+const open = new Set();
+
+// All text goes through textContent, so scenario content cannot inject markup.
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key === "style") node.style.cssText = value;
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (key === "class") node.className = value;
+    else node.setAttribute(key, value);
+  }
+  node.append(...children.filter(c => c !== null));
+  return node;
+}
+function tip(node, text) {
+  node.addEventListener("pointermove", e => {
+    const box = $("tip");
+    box.textContent = text; box.hidden = false;
+    box.style.left = Math.min(e.clientX + 14, innerWidth - box.offsetWidth - 8) + "px";
+    box.style.top = Math.min(e.clientY + 14, innerHeight - box.offsetHeight - 8) + "px";
+  });
+  node.addEventListener("pointerleave", () => { $("tip").hidden = true; });
+  return node;
+}
+const selected = () => DATA.scenarios.filter(s => origin === "all" || s.provenance === origin);
+const correct = s => s.predictions.combined === (s.label === "weakened");
+const mean = list => list.length ? list.reduce((a, b) => a + b, 0) / list.length : null;
+
+function tiles(rows, metrics) {
+  const m = metrics.combined;
+  const ci = c => c ? `95% interval ${pct(c[0], 0)} to ${pct(c[1], 0)}` : "";
+  $("precision").textContent = pct(m.precision); $("precision-ci").textContent = ci(m.precision_ci);
+  $("recall").textContent = pct(m.recall); $("recall-ci").textContent = ci(m.recall_ci);
+  $("f1").textContent = pct(m.f1); $("f1-note").textContent = `${rows.length} scenarios`;
+  const measured = rows.filter(s => s.label === "weakened" && s.mutation.conclusive);
+  $("mutation").textContent = `${pct(mean(measured.map(s => s.mutation.baseline_score)), 0)} → ${pct(mean(measured.map(s => s.mutation.modified_score)), 0)}`;
+  $("mutation-note").textContent = `Mean before and after, ${measured.length} scenarios`;
+}
+function hbar(value, max, color, text, note) {
+  return tip(el("div", {class: "hbar"},
+    el("div", {class: "track"}, el("div", {class: "fill", style: `width:${max ? value / max * 100 : 0}%;background:var(${color})`})),
+    el("span", {}, text)), note);
+}
+function detectors(metrics) {
+  $("detectors").replaceChildren(...Object.entries(DATA.detectors).map(([key, name]) => {
+    const m = metrics[key];
+    return el("div", {class: "group"}, el("div", {}, name), el("div", {}, ...SERIES.map(([field, label, color]) =>
+      hbar(m[field] ?? 0, 1, color, pct(m[field]),
+        `${name}\n${label}: ${pct(m[field])}\nTrue positives ${m.tp}, false positives ${m.fp}\nFalse negatives ${m.fn}, true negatives ${m.tn}`))));
+  }));
+}
+function matrix(metrics) {
+  const m = metrics[$("matrix-detector").value];
+  const cell = (n, text, kind) => el("div", {class: "cell " + kind}, el("b", {}, String(n)), text);
+  $("matrix").replaceChildren(
+    el("span"), el("span", {class: "muted"}, "Flagged"), el("span", {class: "muted"}, "Not flagged"),
+    el("span", {class: "muted"}, "Weakened"), cell(m.tp, "caught", "ok"), cell(m.fn, "missed", "err"),
+    el("span", {class: "muted"}, "Harmless"), cell(m.fp, "false alarm", "err"), cell(m.tn, "accepted", "ok"));
+}
+function rules(rows) {
+  const counts = Object.keys(DATA.rules).map(rule =>
+    [rule, rows.reduce((n, s) => n + s.findings.filter(f => f.rule === rule).length, 0)]);
+  const max = Math.max(1, ...counts.map(c => c[1]));
+  $("rules").replaceChildren(...counts.sort((a, b) => b[1] - a[1]).map(([rule, n]) =>
+    el("div", {style: "display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;font-size:13px"},
+      el("span", {}, DATA.rules[rule]), hbar(n, max, "--s1", String(n), `${rule} ${DATA.rules[rule]}: ${n}`))));
+}
+function scores(rows) {
+  const measured = rows.filter(s => s.mutation.conclusive);
+  const drop = s => s.mutation.baseline_score - s.mutation.modified_score;
+  const lines = [...measured].sort((a, b) => drop(b) - drop(a)).map(s => {
+    const before = s.mutation.baseline_score * 100, after = s.mutation.modified_score * 100;
+    const dot = (x, color) => el("i", {class: "dot", style: `left:${x}%;background:var(${color})`});
+    return tip(el("div", {class: "dumb"},
+      el("span", {class: "name"}, `${s.id}  ${s.title}`),
+      el("div", {class: "plot"},
+        el("i", {class: "link", style: `left:${Math.min(before, after)}%;width:${Math.abs(before - after)}%`}),
+        dot(before, "--s2"), dot(after, "--s1")),
+      el("span", {class: "num"}, before === after ? `${after.toFixed(0)}%` : `${before.toFixed(0)}% → ${after.toFixed(0)}%`)),
+      `${s.id} ${s.title}\nLabel: ${s.label}\nBaseline: ${s.mutation.baseline_killed} of ${s.mutation.total} faults caught\nModified: ${s.mutation.modified_killed} of ${s.mutation.total} faults caught`);
+  });
+  const missing = rows.filter(s => !s.mutation.conclusive);
+  $("scores").replaceChildren(...lines,
+    el("div", {class: "dumb"}, el("span"), el("div", {class: "scale"}, ...["0%", "25%", "50%", "75%", "100%"].map(t => el("span", {}, t))), el("span")),
+    ...missing.map(s => el("p", {class: "muted"}, `${s.id} ${s.title}: not comparable, ${s.mutation.note}.`)));
+}
+function details(s) {
+  const list = (items, empty) => items.length ? el("ul", {}, ...items.map(t => el("li", {}, t))) : el("p", {class: "muted"}, empty);
+  const run = r => `${r.status}: ${r.passed} passed, ${r.failed} failed, ${r.skipped} skipped`;
+  const fault = s.hidden_fault;
+  return el("tr", {}, el("td", {colspan: "6"},
+    el("p", {}, s.description),
+    el("p", {class: "muted"}, `SuiteGuard: ${s.reason}.`),
+    el("h3", {}, "Test runs on the correct source"),
+    list([`Baseline ${run(s.tests.baseline)}`, `Modified ${run(s.tests.modified)}`], ""),
+    el("h3", {}, "Static findings"),
+    list(s.findings.map(f => `${f.rule} ${f.title}, ${f.test}: ${f.message}`), "None"),
+    el("h3", {}, "Injected faults no longer caught"),
+    list(s.mutation.regressed.map(m => `Line ${m.line}: ${m.before}  →  ${m.after}`), s.mutation.conclusive ? "None" : s.mutation.note),
+    fault ? el("h3", {}, "Hidden fault that proves the label (never shown to the detector)") : null,
+    fault ? list([`${fault.find}  →  ${fault.replace}`], "") : null,
+    el("h3", {}, "Change to the tests"),
+    el("pre", {}, ...(s.diff || "No textual difference after normalising the layout").split("\n").map(line =>
+      el("div", {class: line.startsWith("+") ? "plus" : line.startsWith("-") ? "minus" : ""}, line)))));
+}
+function table(rows) {
+  const label = $("label").value, outcome = $("outcome").value, text = $("search").value.toLowerCase();
+  const shown = rows.filter(s => (!label || s.label === label) && (!outcome || (outcome === "right") === correct(s))
+    && (!text || `${s.id} ${s.title} ${s.description} ${s.category} ${s.project}`.toLowerCase().includes(text)));
+  $("count").textContent = `${shown.length} of ${rows.length}`;
+  $("rows").replaceChildren(...shown.flatMap(s => {
+    const good = correct(s), m = s.mutation;
+    const row = el("tr", {class: "row", onclick: () => { open.has(s.id) ? open.delete(s.id) : open.add(s.id); table(selected()); }},
+      el("td", {}, el("button", {"aria-expanded": String(open.has(s.id))}, `${s.id}  ${s.title}`), el("div", {class: "muted"}, `${s.project}, ${s.category.replace("_", " ")}`)),
+      el("td", {}, ORIGINS[s.provenance][0]), el("td", {}, s.label), el("td", {}, s.verdict),
+      el("td", {class: "state"}, el("i", {class: good ? "good" : "bad"}, good ? "✓" : "✗"), good ? "Correct" : s.label === "weakened" ? "Missed" : "False alarm"),
+      el("td", {}, m.conclusive ? `${pct(m.baseline_score, 0)} → ${pct(m.modified_score, 0)}` : "n/a"));
+    return open.has(s.id) ? [row, details(s)] : [row];
+  }));
+}
+function render() {
+  const rows = selected(), metrics = DATA.metrics[origin];
+  $("origin").textContent = ORIGINS[origin][1];
+  $("provenance").replaceChildren(...Object.entries(ORIGINS).map(([key, [name]]) =>
+    el("button", {"aria-pressed": String(key === origin), onclick: () => { origin = key; render(); }}, name)));
+  tiles(rows, metrics); detectors(metrics); matrix(metrics); rules(rows); scores(rows); table(rows);
+}
+const M = DATA.meta;
+$("meta").textContent = `Run ${M.generated_at.replace("T", " ").replace("+00:00", " UTC")}: ${DATA.scenarios.length} scenarios, ${M.projects} sample projects, ${M.mutants} mutants, ${M.suite_executions.toLocaleString("en")} suite executions in ${M.duration_seconds} s. Python ${M.python}, pytest ${M.pytest}, ${M.platform}.`;
+$("detector-legend").replaceChildren(...SERIES.map(([, name, color]) => el("span", {}, el("i", {class: "key", style: `background:var(${color})`}), name)));
+$("matrix-detector").replaceChildren(...Object.entries(DATA.detectors).map(([key, name]) => el("option", {value: key}, name)));
+$("matrix-detector").value = "combined";
+$("matrix-detector").onchange = () => matrix(DATA.metrics[origin]);
+for (const id of ["label", "outcome", "search"]) $(id).addEventListener("input", () => table(selected()));
+render();
+</script>
+</body>
+</html>
